@@ -84,15 +84,24 @@ const pageNames = {
   settings: "تنظیمات"
 };
 
-function showPage(page) {
-  const dashboard = page === "dashboard";
 
-  $("#dashboardPage").classList.toggle("hidden", !dashboard);
-  $("#placeholderPage").classList.toggle("hidden", dashboard);
+function showPage(page) {
+  const dashboard = $("#dashboardPage");
+  const appointmentsPage = $("#appointmentsPage");
+  const placeholder = $("#placeholderPage");
+
+  dashboard.classList.toggle("hidden", page !== "dashboard");
+  appointmentsPage.classList.toggle("hidden", page !== "appointments");
+
+  const isPlaceholder = page !== "dashboard" && page !== "appointments";
+  placeholder.classList.toggle("hidden", !isPlaceholder);
 
   $("#pageTitle").textContent = pageNames[page] || "داشبورد";
-  $("#placeholderTitle").textContent =
-    `بخش ${pageNames[page] || ""} در حال آماده‌سازی است`;
+
+  if (isPlaceholder) {
+    $("#placeholderTitle").textContent =
+      `بخش ${pageNames[page] || ""} در حال آماده‌سازی است`;
+  }
 
   document.querySelectorAll(".nav-link").forEach(link => {
     link.classList.toggle("active", link.dataset.page === page);
@@ -100,6 +109,7 @@ function showPage(page) {
 
   $("#sidebar").classList.remove("open");
 }
+
 
 document.querySelectorAll(".nav-link").forEach(link => {
   link.addEventListener("click", event => {
