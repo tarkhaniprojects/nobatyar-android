@@ -268,3 +268,177 @@ $("#trialInfo").addEventListener("click", event => {
 renderAppointments();
 updateStats();
 
+
+// =====================================
+// تقویم شمسی ایرانی
+// =====================================
+
+const calendar = $("#persianCalendar");
+const dateInput = $("#date");
+const calendarTitle = $("#calendarTitle");
+const calendarDays = $("#calendarDays");
+
+let calendarCursor = new Date();
+let selectedPersianDate = "";
+
+const persianFormatter = new Intl.DateTimeFormat(
+  "en-US-u-ca-persian",
+  {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  }
+);
+
+const persianMonthFormatter = new Intl.DateTimeFormat(
+  "fa-IR-u-ca-persian",
+  {
+    year: "numeric",
+    month: "long"
+  }
+);
+
+function getJalaliParts(date) {
+  const parts = persianFormatter.formatToParts(date);
+
+  return {
+    year: Number(parts.find(p => p.type === "year").value),
+    month: Number(parts.find(p => p.type === "month").value),
+    day: Number(parts.find(p => p.type === "day").value)
+  };
+}
+
+function getMonthDates(anchor) {
+  let firstDay = null;
+  const target = getJalaliParts(anchor);
+
+  for (let offset = -35; offset <= 5; offset++) {
+    const candidate = new Date(anchor);
+    candidate.setDate(candidate.getDate() + offset);
+
+    const parts = getJalaliParts(candidate);
+
+    if (
+      parts.year === target.year &&
+      parts.month === target.month &&
+      parts.day === 1
+    ) {
+      firstDay = candidate;
+      break;
+    }
+  }
+
+  if (!firstDay) return [];
+
+  const dates = [];
+
+  for (let i = 0; i < 32; i++) {
+    const date = new Date(firstDay);
+    date.setDate(firstDay.getDate() + i);
+
+    const parts = getJalaliParts(date);
+
+    if (
+      parts.year !== target.year ||
+      parts.month !== target.month
+    ) {
+      break;
+    }
+
+    dates.push({
+      date,
+      day: parts.day
+    });
+  }
+
+  return dates;
+}
+
+function formatJalaliDate(date) {
+  const parts = getJalaliParts(date);
+
+  return toPersian(
+    `${parts.year}/${String(parts.month).padStart(2, "0")}/${String(parts.day).padStart(2, "0")}`
+  );
+}
+
+function renderPersianCalendar() {
+  const dates = getMonthDates(calendarCursor);
+
+  calendarTitle.textContent =
+    persianMonthFormatter.format(calendarCursor);
+
+  calendarDays.replaceChildren();
+
+  if (!dates.length) return;
+
+  const firstWeekday = (dates[0].date.getDay() + 1) % 7;
+
+  for (let i = 0; i < firstWeekday; i++) {
+    const empty = document.createElement("span");
+    calendarDays.appendChild(empty);
+  }
+
+  const today = new Date();
+  const todayParts = getJalaliParts(today);
+
+  dates.forEach(item => {
+    const button = document.createElement("button");
+    const parts = getJalaliParts(item.date);
+
+    button.type = "button";
+    button.textContent = toPersian(item.day);
+
+    const isToday =
+      parts.year === todayParts.year &&
+      parts.month === todayParts.month &&
+      parts.day === todayParts.day;
+
+    if (isToday) {
+      button.classList.add("today");
+    }
+
+    if (formatJalaliDate(item.date) === selectedPersianDate) {
+      button.classList.add("selected");
+    }
+
+    button.addEventListener("click", () => {
+      selectedPersianDate = formatJalaliDate(item.date);
+      dateInput.value = selectedPersianDate;
+
+      calendar.classList.add("hidden");
+    });
+
+    calendarDays.appendChild(button);
+  });
+}
+
+// باز کردن تقویم
+dateInput.addEventListener("click", () => {
+  calendarCursor = new Date();
+  calendar.classList.remove("hidden");
+  renderPersianCalendar();
+});
+
+// ماه قبل
+$("#prevMonth").addEventListener("click", () => {
+  calendarCursor.setDate(calendarCursor.getDate() - 35);
+  renderPersianCalendar();
+});
+
+// ماه بعد
+$("#nextMonth").addEventListener("click", () => {
+  calendarCursor.setDate(calendarCursor.getDate() + 35);
+  renderPersianCalendar();
+});
+
+// بستن تقویم هنگام انتخاب تاریخ یا بستن فرم
+$("#appointmentForm").addEventListener("reset", () => {
+  calendar.classList.add("hidden");
+  selectedPersianDate = "";
+});
+
+// مقدار اولیه تاریخ
+dateInput.setAttribute("placeholder", "برای انتخاب تاریخ کلیک کنید");
+
+
