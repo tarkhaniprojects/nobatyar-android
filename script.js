@@ -229,29 +229,37 @@ function escapeHTML(value) {
 }
 
 // محاسبه آمار
+
 function updateStats() {
   const today = todayPersian();
 
-  const todayItems = appointments.filter(item => item.date === today);
+  const todayItems = appointments.filter(
+    item => item.date === today
+  );
 
-  const pending = appointments.filter(item =>
-    item.status === "waiting"
+  const pending = appointments.filter(
+    item => item.status === "waiting"
   );
 
   const income = todayItems
     .filter(item => item.status === "done")
     .reduce((sum, item) => sum + item.price, 0);
 
-  $("#todayAppointments").textContent = toPersian(todayItems.length);
-  $("#pendingAppointments").textContent = toPersian(pending.length);
-
   const customers = new Set(
     appointments.map(item => item.customer.trim())
   );
 
-  $("#totalCustomers").textContent = toPersian(customers.size);
-  $("#todayIncome").textContent = toPersian(income.toLocaleString("en-US"));
+  const setText = (selector, value) => {
+    const element = $(selector);
+    if (element) element.textContent = toPersian(value);
+  };
+
+  setText("#todayAppointments", todayItems.length);
+  setText("#pendingAppointments", pending.length);
+  setText("#totalCustomers", customers.size);
+  setText("#todayIncome", income.toLocaleString("en-US"));
 }
+
 
 // راهنما و دوره آزمایشی
 $("#helpLink").addEventListener("click", event => {
