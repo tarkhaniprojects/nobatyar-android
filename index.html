@@ -1,1 +1,280 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="نوبت‌یار؛ سامانه مدیریت نوبت و مشتریان">
+  <title>نوبت‌یار | داشبورد مدیریت</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">ن</div>
+      <div>
+        <strong>نوبت‌یار</strong>
+        <small>NOBATYAR</small>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="workspace-avatar">آ</div>
+      <div>
+        <strong id="businessName">آرایشگاه آناهیتا</strong>
+        <small>پنل مدیریت کسب‌وکار</small>
+      </div>
+      <span class="chevron">⌄</span>
+    </div>
+
+    <nav class="main-nav">
+      <span class="nav-caption">مدیریت</span>
+      <a class="nav-link active" href="#" data-page="dashboard">▦ داشبورد</a>
+      <a class="nav-link" href="#" data-page="appointments">▣ نوبت‌ها</a>
+      <a class="nav-link" href="#" data-page="customers">♙ مشتریان</a>
+      <a class="nav-link" href="#" data-page="services">✳ خدمات</a>
+
+      <span class="nav-caption second">تنظیمات کسب‌وکار</span>
+      <a class="nav-link" href="#" data-page="schedule">◷ ساعات کاری</a>
+      <a class="nav-link" href="#" data-page="reports">▤ گزارش‌ها</a>
+      <a class="nav-link" href="#" data-page="settings">⚙ تنظیمات</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <strong>به راهنمایی نیاز دارید؟</strong>
+        <p>راهنمای شروع کار با نوبت‌یار</p>
+        <a href="#" id="helpLink">مشاهده راهنما ←</a>
+      </div>
+      <div class="profile">
+        <div class="profile-avatar">م</div>
+        <div>
+          <strong>مدیر کسب‌وکار</strong>
+          <small>حساب آزمایشی</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-right">
+        <button class="icon-button mobile-menu" id="menuToggle">☰</button>
+        <div class="breadcrumb">
+          مدیریت / <strong id="pageTitle">داشبورد</strong>
+        </div>
+      </div>
+      <div class="topbar-left">
+        <div class="today-date" id="todayDate"></div>
+        <div class="top-avatar">م</div>
+      </div>
+    </header>
+
+    <section class="content-area" id="dashboardPage">
+
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">داشبورد مدیریت</div>
+          <h1>روز بخیر، مدیر عزیز ✦</h1>
+          <p>اینجا می‌توانید وضعیت نوبت‌ها و عملکرد کسب‌وکارتان را بررسی کنید.</p>
+        </div>
+        <button class="primary-button" id="newAppointmentBtn">
+          ＋ ثبت نوبت جدید
+        </button>
+      </div>
+
+      <div class="trial-banner" id="trialBanner">
+        <div class="trial-symbol">◷</div>
+        <div class="trial-copy">
+          <strong>دوره آزمایشی شما فعال است</strong>
+          <span id="trialText">۷ روز استفاده رایگان از امکانات نوبت‌یار</span>
+        </div>
+        <div class="trial-days">
+          <strong id="trialDays">۷</strong>
+          <span>روز باقی‌مانده</span>
+        </div>
+        <a href="#" id="trialInfo">جزئیات دوره ←</a>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>نمای کلی امروز</h2>
+          <p>خلاصه‌ای از فعالیت‌های کسب‌وکار شما</p>
+        </div>
+        <div class="date-chip" id="todayChip"></div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>نوبت‌های امروز</span>
+            <span class="stat-icon purple">▣</span>
+          </div>
+          <div class="stat-value" id="todayAppointments">۰</div>
+          <div class="stat-foot">تعداد نوبت‌های امروز</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>نوبت‌های در انتظار</span>
+            <span class="stat-icon orange">◷</span>
+          </div>
+          <div class="stat-value" id="pendingAppointments">۰</div>
+          <div class="stat-foot">نیازمند پیگیری</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>مشتریان ثبت‌شده</span>
+            <span class="stat-icon blue">♙</span>
+          </div>
+          <div class="stat-value" id="totalCustomers">۰</div>
+          <div class="stat-foot">تعداد کل مشتریان</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>درآمد امروز</span>
+            <span class="stat-icon green">↗</span>
+          </div>
+          <div class="stat-value" id="todayIncome">۰</div>
+          <div class="stat-foot">تومان</div>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel appointments-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>نوبت‌های امروز</h2>
+              <p>برنامه مراجعه مشتریان</p>
+            </div>
+            <a href="#" class="text-link" data-page-link="appointments">
+              مشاهده همه ←
+            </a>
+          </div>
+          <div class="appointment-list" id="appointmentList">
+            <div class="empty-state">هنوز نوبتی ثبت نشده است.</div>
+          </div>
+          <div class="panel-footer">زمان‌بندی نوبت‌های روزانه</div>
+        </section>
+
+        <section class="panel quick-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>دسترسی سریع</h2>
+              <p>کارهای پرکاربرد</p>
+            </div>
+          </div>
+
+          <button class="quick-action" id="quickNew">
+            <span class="quick-icon violet">＋</span>
+            <span>
+              <strong>ثبت نوبت جدید</strong>
+              <small>افزودن نوبت برای مشتری</small>
+            </span>
+            <b>←</b>
+          </button>
+
+          <button class="quick-action" data-page-link="customers">
+            <span class="quick-icon cyan">♙</span>
+            <span>
+              <strong>افزودن مشتری</strong>
+              <small>ثبت اطلاعات مشتری جدید</small>
+            </span>
+            <b>←</b>
+          </button>
+
+          <button class="quick-action" data-page-link="services">
+            <span class="quick-icon amber">✳</span>
+            <span>
+              <strong>تعریف خدمات</strong>
+              <small>مدیریت خدمات و قیمت‌ها</small>
+            </span>
+            <b>←</b>
+          </button>
+
+          <div class="tip-box">
+            <span>✦</span>
+            <div>
+              <strong>یک پیشنهاد کوچک</strong>
+              <p>با ثبت ساعات کاری، زمان‌های قابل رزرو را دقیق‌تر مدیریت کنید.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span>© ۱۴۰۵ نوبت‌یار | محصولی از آرتاوب</span>
+        <span>نسخه ۰.۱</span>
+      </footer>
+    </section>
+
+    <section class="placeholder-page hidden" id="placeholderPage">
+      <div class="placeholder-icon">✦</div>
+      <h2 id="placeholderTitle">این بخش در حال آماده‌سازی است</h2>
+      <p>این قسمت در مراحل بعدی توسعه تکمیل خواهد شد.</p>
+      <button class="secondary-button" id="backDashboard">
+        بازگشت به داشبورد
+      </button>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="appointmentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2>ثبت نوبت جدید</h2>
+        <p>اطلاعات اولیه نوبت را وارد کنید.</p>
+      </div>
+      <button class="close-button" id="closeModal">×</button>
+    </div>
+
+    <form id="appointmentForm">
+      <label>
+        نام مشتری
+        <input name="customer" required placeholder="مثلاً: مریم رضایی">
+      </label>
+
+      <div class="form-grid">
+        <label>
+          تاریخ نوبت
+          <input name="date" required placeholder="۱۴۰۵/۰۹/۲۵">
+        </label>
+        <label>
+          ساعت نوبت
+          <input name="time" required type="time">
+        </label>
+      </div>
+
+      <label>
+        نوع خدمت
+        <input name="service" required placeholder="مثلاً: کوتاهی مو">
+      </label>
+
+      <label>
+        مبلغ (تومان)
+        <input name="price" type="number" min="0" placeholder="۴۵۰۰۰۰">
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" id="cancelModal">
+          انصراف
+        </button>
+        <button type="submit" class="primary-button">ثبت نوبت</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
