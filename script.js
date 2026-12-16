@@ -180,12 +180,18 @@ if ($("#backDashboard")) {
 
 if ($("#menuToggle")) {
   $("#menuToggle").addEventListener("click", () => {
-    $("#sidebar").classList.toggle("open");
+    if ($("#sidebar")) $("#sidebar").classList.toggle("open");
   });
 }
 
 // پنجره ثبت نوبت
 const modal = $("#appointmentModal");
+
+// عناصر تقویم
+const calendar = $("#persianCalendar");
+const dateInput = $("#date");
+const calendarTitle = $("#calendarTitle");
+const calendarDays = $("#calendarDays");
 
 function openModal(appointment = null) {
   editingId = appointment ? appointment.id : null;
@@ -223,6 +229,7 @@ function openModal(appointment = null) {
 
 function closeModal() {
   if (modal) modal.classList.add("hidden");
+  if (calendar) calendar.classList.add("hidden");
   editingId = null;
 }
 
@@ -376,7 +383,7 @@ function createAppointmentHTML(item, withActions = false) {
   `;
 }
 
-// نمایش نوبت‌های امروز
+// تبدیل تاریخ برای مقایسه
 function normalizeDate(value) {
   return String(value || "")
     .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
@@ -384,6 +391,7 @@ function normalizeDate(value) {
     .replace(/\s/g, "");
 }
 
+// تاریخ شمسی امروز برای مقایسه
 function todayJalali() {
   const parts = new Intl.DateTimeFormat("en-US-u-ca-persian", {
     year: "numeric",
@@ -398,6 +406,7 @@ function todayJalali() {
   return `${year}/${month.padStart(2, "0")}/${day.padStart(2, "0")}`;
 }
 
+// نمایش نوبت‌های امروز
 function renderTodayAppointments() {
   const list = $("#appointmentList");
   if (!list) return;
@@ -607,6 +616,160 @@ if (minuteSelect) {
   minuteSelect.addEventListener("change", updateSelectedTime);
 }
 
+// ==================================
+// تقویم شمسی ایرانی
+// ==================================
+
+let calendarDate = new Date();
+calendarDate.setHours(12, 0, 0, 0);
+
+function getJalaliParts(date) {
+  const parts = new Intl.DateTimeFormat("en-US-u-ca-persian", {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  }).formatToParts(date);
+
+  return {
+    year: Number(parts.find(p => p.type === "year").value),
+    month: Number(parts.find(p => p.type === "month").value),
+    day: Number(parts.find(p => p.type === "day").value)
+  };
+}
+
+function jalaliDateString(date) {
+  const parts = getJalaliParts(date);
+
+  return [
+    String(parts.year).padStart(4, "0"),
+    String(parts.month).padStart(2, "0"),
+    String(parts.day).padStart(2, "0")
+  ].join("/");
+}
+
+function renderPersianCalendar() {
+  if (!calendar || !calendarTitle || !calendarDays) return;
+
+  const currentParts = getJalaliParts(calendarDate);
+
+  const monthStart = new Date(calendarDate);
+  monthStart.setDate(monthStart.getDate() - currentParts.day + 1);
+
+  calendarTitle.textContent = new Intl.DateTimeFormat(
+    "fa-IR-u-ca-persian",
+    {
+      year: "numeric",
+      month: "long"
+    }
+  ).format(monthStart);
+
+  const firstWeekday = (monthStart.getDay() + 1) % 7;
+
+  const gridStart = new Date(monthStart);
+  gridStart.setDate(gridStart.getDate() - firstWeekday);
+
+  const today = jalaliDateString(new Date());
+  const selected = normalizeDate(dateInput?.value || "");
+
+  let html = "";
+
+  for (let i = 0; i < 42; i++) {
+    const dayDate = new Date(gridStart);
+    dayDate.setDate(gridStart.getDate() + i);
+
+    const dayParts = getJalaliParts(dayDate);
+    const dateValue = jalaliDateString(dayDate);
+
+    const isCurrentMonth =
+      dayParts.month === currentParts.month &&
+      dayParts.year === currentParts.year;
+
+    const classes = ["calendar-day"];
+
+    if (!isCurrentMonth) classes.push("other-month");
+    if (dateValue === today) classes.push("today");
+    if (normalizeDate(dateValue) === selected) classes.push("selected");
+
+    html += `
+      <button
+        type="button"
+        class="${classes.join(" ")}"
+        data-date="${dateValue}"
+      >${persianDigits(dayParts.day)}</button>
+    `;
+  }
+
+  calendarDays.innerHTML = html;
+}
+
+// باز و بسته کردن تقویم
+function openPersianCalendar() {
+  if (!calendar || !dateInput) return;
+
+  calendarDate = new Date();
+  calendarDate.setHours(12, 0, 0, 0);
+
+  calendar.classList.remove("hidden");
+  renderPersianCalendar();
+}
+
+if (dateInput && calendar) {
+  dateInput.addEventListener("click", openPersianCalendar);
+  dateInput.addEventListener("focus", openPersianCalendar);
+}
+
+// ماه قبل
+if ($("#prevMonth")) {
+  $("#prevMonth").addEventListener("click", () => {
+    const parts = getJalaliParts(calendarDate);
+
+    const monthStart = new Date(calendarDate);
+    monthStart.setDate(monthStart.getDate() - parts.day + 1);
+    monthStart.setMonth(monthStart.getMonth() - 1);
+
+    calendarDate = monthStart;
+    renderPersianCalendar();
+  });
+}
+
+// ماه بعد
+if ($("#nextMonth")) {
+  $("#nextMonth").addEventListener("click", () => {
+    const parts = getJalaliParts(calendarDate);
+
+    const monthStart = new Date(calendarDate);
+    monthStart.setDate(monthStart.getDate() - parts.day + 1);
+    monthStart.setMonth(monthStart.getMonth() + 1);
+
+    calendarDate = monthStart;
+    renderPersianCalendar();
+  });
+}
+
+// انتخاب روز
+if (calendarDays) {
+  calendarDays.addEventListener("click", event => {
+    const dayButton = event.target.closest("[data-date]");
+
+    if (!dayButton || !dateInput) return;
+
+    dateInput.value = persianDigits(dayButton.dataset.date);
+    calendar.classList.add("hidden");
+  });
+}
+
+// بستن تقویم با کلیک بیرون آن
+document.addEventListener("click", event => {
+  if (!calendar || calendar.classList.contains("hidden")) return;
+
+  const insideCalendar = calendar.contains(event.target);
+  const onDateInput = dateInput && dateInput.contains(event.target);
+
+  if (!insideCalendar && !onDateInput) {
+    calendar.classList.add("hidden");
+  }
+});
+
 // راهنما
 if ($("#helpLink")) {
   $("#helpLink").addEventListener("click", event => {
@@ -623,6 +786,7 @@ if ($("#trialInfo")) {
 }
 
 // اجرای اولیه
+renderPersianCalendar();
 renderTodayAppointments();
 renderAllAppointments();
 updateStats();
