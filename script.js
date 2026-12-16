@@ -451,27 +451,32 @@ dateInput.setAttribute("placeholder", "برای انتخاب تاریخ کلیک
 
 
 // انتخاب ساعت و دقیقه به فرمت ۲۴ ساعته
+
 const hourSelect = document.querySelector("#hourSelect");
 const minuteSelect = document.querySelector("#minuteSelect");
 const timeInput = document.querySelector("#time");
 
-// ساخت فهرست ساعت‌ها از ۰۰ تا ۲۳
+// ساعت‌ها از 00 تا 23 با اعداد انگلیسی
 for (let hour = 0; hour < 24; hour++) {
+  const value = String(hour).padStart(2, "0");
   const option = document.createElement("option");
-  option.value = String(hour).padStart(2, "0");
-  option.textContent = toPersian(option.value);
+
+  option.value = value;
+  option.textContent = value;
   hourSelect.appendChild(option);
 }
 
-// ساخت فهرست دقیقه‌ها از ۰۰ تا ۵۹
-for (let minute = 0; minute < 60; minute++) {
+// دقیقه‌ها با فاصله 15 دقیقه
+[0, 15, 30, 45].forEach(minute => {
+  const value = String(minute).padStart(2, "0");
   const option = document.createElement("option");
-  option.value = String(minute).padStart(2, "0");
-  option.textContent = toPersian(option.value);
-  minuteSelect.appendChild(option);
-}
 
-// ثبت ساعت انتخاب‌شده در فیلد مخفی
+  option.value = value;
+  option.textContent = value;
+  minuteSelect.appendChild(option);
+});
+
+// ثبت ساعت انتخاب‌شده
 function updateSelectedTime() {
   if (hourSelect.value !== "" && minuteSelect.value !== "") {
     timeInput.value = `${hourSelect.value}:${minuteSelect.value}`;
@@ -483,11 +488,8 @@ function updateSelectedTime() {
 hourSelect.addEventListener("change", updateSelectedTime);
 minuteSelect.addEventListener("change", updateSelectedTime);
 
-// پاک کردن انتخاب ساعت پس از ثبت نوبت
 $("#appointmentForm").addEventListener("reset", () => {
   hourSelect.value = "";
   minuteSelect.value = "";
   timeInput.value = "";
 });
-
-
