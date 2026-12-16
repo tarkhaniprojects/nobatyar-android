@@ -184,7 +184,7 @@
       type="text"
       id="date"
       name="date"
-      placeholder="انتخاب تاریخ شمسی"
+      placeholder="انتخاب تاریخ"
       readonly
       required
     >
@@ -208,14 +208,22 @@
   </div>
 
   <div class="form-group">
-    <label for="time">ساعت نوبت</label>
-    <input
-      type="time"
-      id="time"
-      name="time"
-      required
-    >
+    <div class="form-group">
+  <label>ساعت نوبت</label>
+
+  <div class="form-grid">
+    <select id="hourSelect" required>
+      <option value="">ساعت</option>
+    </select>
+
+    <select id="minuteSelect" required>
+      <option value="">دقیقه</option>
+    </select>
   </div>
+
+  <input type="hidden" id="time" name="time">
+  <small>ساعت را به‌صورت ۲۴ ساعته انتخاب کنید؛ مثلاً ۱۴:۳۰</small>
+</div>
 
   <div class="form-group">
     <label for="service">نوع خدمت</label>
