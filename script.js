@@ -450,3 +450,44 @@ $("#appointmentForm").addEventListener("reset", () => {
 dateInput.setAttribute("placeholder", "برای انتخاب تاریخ کلیک کنید");
 
 
+// انتخاب ساعت و دقیقه به فرمت ۲۴ ساعته
+const hourSelect = document.querySelector("#hourSelect");
+const minuteSelect = document.querySelector("#minuteSelect");
+const timeInput = document.querySelector("#time");
+
+// ساخت فهرست ساعت‌ها از ۰۰ تا ۲۳
+for (let hour = 0; hour < 24; hour++) {
+  const option = document.createElement("option");
+  option.value = String(hour).padStart(2, "0");
+  option.textContent = toPersian(option.value);
+  hourSelect.appendChild(option);
+}
+
+// ساخت فهرست دقیقه‌ها از ۰۰ تا ۵۹
+for (let minute = 0; minute < 60; minute++) {
+  const option = document.createElement("option");
+  option.value = String(minute).padStart(2, "0");
+  option.textContent = toPersian(option.value);
+  minuteSelect.appendChild(option);
+}
+
+// ثبت ساعت انتخاب‌شده در فیلد مخفی
+function updateSelectedTime() {
+  if (hourSelect.value !== "" && minuteSelect.value !== "") {
+    timeInput.value = `${hourSelect.value}:${minuteSelect.value}`;
+  } else {
+    timeInput.value = "";
+  }
+}
+
+hourSelect.addEventListener("change", updateSelectedTime);
+minuteSelect.addEventListener("change", updateSelectedTime);
+
+// پاک کردن انتخاب ساعت پس از ثبت نوبت
+$("#appointmentForm").addEventListener("reset", () => {
+  hourSelect.value = "";
+  minuteSelect.value = "";
+  timeInput.value = "";
+});
+
+
