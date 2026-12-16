@@ -521,3 +521,96 @@ a { text-decoration:none;color:inherit; }
   .stat-value { font-size:17px; }
 }
 
+
+/* Persian Jalali Calendar */
+
+.persian-calendar {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(16, 27, 45, 0.10);
+  direction: rtl;
+  z-index: 20;
+}
+
+.persian-calendar.hidden {
+  display: none;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.calendar-header strong {
+  font-size: 15px;
+  color: #101b2d;
+}
+
+.calendar-header button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background: #edf5f5;
+  color: #18a999;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin-bottom: 8px;
+  color: #84909f;
+  font-size: 12px;
+}
+
+.calendar-days button {
+  min-width: 0;
+  height: 36px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #27364a;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.calendar-days button:hover {
+  background: #e7f6f3;
+  color: #129b8b;
+}
+
+.calendar-days button.selected {
+  background: #18a999;
+  color: white;
+}
+
+.calendar-days button.today {
+  border: 1px solid #18a999;
+}
+
+.calendar-days button:disabled {
+  cursor: default;
+  opacity: 0.25;
+}
+
+#date {
+  cursor: pointer;
+  background-color: #fff;
+}
+
