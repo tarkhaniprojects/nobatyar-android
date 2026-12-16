@@ -614,3 +614,32 @@ a { text-decoration:none;color:inherit; }
   background-color: #fff;
 }
 
+/* انتخاب ساعت و دقیقه */
+#hourSelect,
+#minuteSelect {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 14px;
+  direction: rtl;
+  cursor: pointer;
+}
+
+#hourSelect:focus,
+#minuteSelect:focus {
+  outline: none;
+  border-color: #14b8a6;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
+}
+
+.form-group small {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
