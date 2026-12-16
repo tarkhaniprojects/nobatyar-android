@@ -1,55 +1,76 @@
 
 "use strict";
 
-const $ = selector => document.querySelector(selector);
+const $ = (selector) => document.querySelector(selector);
+const $all = (selector) => [...document.querySelectorAll(selector)];
 
-const STORAGE_KEY = "nobatyar_data_v1";
+const STORAGE_KEY = "nobatyar_appointments_v1";
 const TRIAL_KEY = "nobatyar_trial_started_v1";
 
-let appointments = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let appointments = [];
+let editingId = null;
 
-function toPersian(value) {
+// بارگذاری اطلاعات ذخیره‌شده
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  appointments = Array.isArray(saved) ? saved : [];
+} catch {
+  appointments = [];
+}
+
+// تبدیل اعداد به فارسی
+function persianDigits(value) {
   return String(value).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 }
 
-function todayPersian() {
-  return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).format(new Date());
+// جلوگیری از ورود کد HTML ناخواسته
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[ch]);
 }
 
-function getPersianDate() {
+// تاریخ شمسی امروز
+function getPersianDate(date = new Date()) {
   return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
     weekday: "long",
     year: "numeric",
     month: "long",
     day: "numeric"
-  }).format(new Date());
+  }).format(date);
 }
 
-function saveData() {
+if ($("#todayDate")) {
+  $("#todayDate").textContent = getPersianDate();
+}
+if ($("#todayChip")) {
+  $("#todayChip").textContent = getPersianDate();
+}
+
+// ذخیره نوبت‌ها
+function saveAppointments() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
 }
 
+// پیام اطلاع‌رسانی
 function showToast(message) {
   const toast = $("#toast");
+  if (!toast) return;
+
   toast.textContent = message;
   toast.classList.add("show");
 
   clearTimeout(showToast.timer);
-
   showToast.timer = setTimeout(() => {
     toast.classList.remove("show");
   }, 3000);
 }
 
-// تاریخ امروز
-$("#todayDate").textContent = getPersianDate();
-$("#todayChip").textContent = getPersianDate();
-
-// دوره آزمایشی ۷ روزه
+// دوره آزمایشی هفت روزه
 let trialStarted = Number(localStorage.getItem(TRIAL_KEY));
 
 if (!trialStarted) {
@@ -57,23 +78,33 @@ if (!trialStarted) {
   localStorage.setItem(TRIAL_KEY, String(trialStarted));
 }
 
-function updateTrial() {
+function refreshTrial() {
   const duration = 7 * 24 * 60 * 60 * 1000;
   const remaining = Math.max(0, duration - (Date.now() - trialStarted));
   const days = Math.ceil(remaining / (24 * 60 * 60 * 1000));
 
-  $("#trialDays").textContent = toPersian(days);
+  if ($("#trialDays")) {
+    $("#trialDays").textContent = persianDigits(days);
+  }
 
   if (remaining <= 0) {
-    $("#trialText").textContent = "دوره آزمایشی به پایان رسیده است.";
-    $("#trialBanner").classList.add("trial-ended");
-    $("#trialInfo").textContent = "فعال‌سازی نسخه پولی";
+    if ($("#trialText")) {
+      $("#trialText").textContent = "دوره آزمایشی به پایان رسیده است.";
+    }
+
+    if ($("#trialBanner")) {
+      $("#trialBanner").classList.add("trial-ended");
+    }
+
+    if ($("#trialInfo")) {
+      $("#trialInfo").textContent = "فعال‌سازی نسخه پولی";
+    }
   }
 }
 
-updateTrial();
+refreshTrial();
 
-// منوی صفحات
+// نام صفحات
 const pageNames = {
   dashboard: "داشبورد",
   appointments: "نوبت‌ها",
@@ -84,422 +115,514 @@ const pageNames = {
   settings: "تنظیمات"
 };
 
-
+// نمایش صفحات
 function showPage(page) {
-  const dashboard = $("#dashboardPage");
-  const appointmentsPage = $("#appointmentsPage");
-  const placeholder = $("#placeholderPage");
+  const isDashboard = page === "dashboard";
+  const isAppointments = page === "appointments";
 
-  dashboard.classList.toggle("hidden", page !== "dashboard");
-  appointmentsPage.classList.toggle("hidden", page !== "appointments");
+  if ($("#dashboardPage")) {
+    $("#dashboardPage").classList.toggle("hidden", !isDashboard);
+  }
 
-  const isPlaceholder = page !== "dashboard" && page !== "appointments";
-  placeholder.classList.toggle("hidden", !isPlaceholder);
+  if ($("#appointmentsPage")) {
+    $("#appointmentsPage").classList.toggle("hidden", !isAppointments);
+  }
 
-  $("#pageTitle").textContent = pageNames[page] || "داشبورد";
+  if ($("#placeholderPage")) {
+    $("#placeholderPage").classList.toggle(
+      "hidden",
+      isDashboard || isAppointments
+    );
+  }
 
-  if (isPlaceholder) {
+  if ($("#pageTitle")) {
+    $("#pageTitle").textContent = pageNames[page] || "داشبورد";
+  }
+
+  if (!isDashboard && !isAppointments && $("#placeholderTitle")) {
     $("#placeholderTitle").textContent =
       `بخش ${pageNames[page] || ""} در حال آماده‌سازی است`;
   }
 
-  document.querySelectorAll(".nav-link").forEach(link => {
+  $all(".nav-link").forEach(link => {
     link.classList.toggle("active", link.dataset.page === page);
   });
 
-  $("#sidebar").classList.remove("open");
+  if ($("#sidebar")) {
+    $("#sidebar").classList.remove("open");
+  }
+
+  if (isAppointments) {
+    renderAllAppointments();
+  }
 }
 
-
-document.querySelectorAll(".nav-link").forEach(link => {
+// اتصال منوها
+$all(".nav-link").forEach(link => {
   link.addEventListener("click", event => {
     event.preventDefault();
     showPage(link.dataset.page);
   });
 });
 
-document.querySelectorAll("[data-page-link]").forEach(link => {
+$all("[data-page-link]").forEach(link => {
   link.addEventListener("click", event => {
     event.preventDefault();
     showPage(link.dataset.pageLink);
   });
 });
 
-$("#backDashboard").addEventListener("click", () => {
-  showPage("dashboard");
-});
+if ($("#backDashboard")) {
+  $("#backDashboard").addEventListener("click", () => {
+    showPage("dashboard");
+  });
+}
 
-$("#menuToggle").addEventListener("click", () => {
-  $("#sidebar").classList.toggle("open");
-});
+if ($("#menuToggle")) {
+  $("#menuToggle").addEventListener("click", () => {
+    $("#sidebar").classList.toggle("open");
+  });
+}
 
 // پنجره ثبت نوبت
 const modal = $("#appointmentModal");
 
-function openModal() {
-  modal.classList.remove("hidden");
+function openModal(appointment = null) {
+  editingId = appointment ? appointment.id : null;
+
+  if ($("#appointmentForm")) {
+    $("#appointmentForm").reset();
+  }
+
+  if (appointment) {
+    const form = $("#appointmentForm");
+
+    const setField = (name, value) => {
+      const field =
+        form.querySelector(`[name="${name}"]`) ||
+        form.querySelector(`#${name}`);
+
+      if (field) field.value = value ?? "";
+    };
+
+    setField("customer", appointment.customer);
+    setField("date", appointment.date);
+    setField("service", appointment.service);
+    setField("price", appointment.price);
+
+    const [hour, minute] = String(appointment.time || "").split(":");
+
+    if ($("#hourSelect")) $("#hourSelect").value = hour || "";
+    if ($("#minuteSelect")) $("#minuteSelect").value = minute || "";
+
+    updateSelectedTime();
+  }
+
+  if (modal) modal.classList.remove("hidden");
 }
 
 function closeModal() {
-  modal.classList.add("hidden");
+  if (modal) modal.classList.add("hidden");
+  editingId = null;
 }
 
-$("#newAppointmentBtn").addEventListener("click", openModal);
-$("#quickNew").addEventListener("click", openModal);
-$("#closeModal").addEventListener("click", closeModal);
-$("#cancelModal").addEventListener("click", closeModal);
+if ($("#newAppointmentBtn")) {
+  $("#newAppointmentBtn").addEventListener("click", () => openModal());
+}
 
-modal.addEventListener("click", event => {
-  if (event.target === modal) closeModal();
-});
+if ($("#quickNew")) {
+  $("#quickNew").addEventListener("click", () => openModal());
+}
 
-// ثبت نوبت
-$("#appointmentForm").addEventListener("submit", event => {
-  event.preventDefault();
+if ($("#appointmentsNewBtn")) {
+  $("#appointmentsNewBtn").addEventListener("click", () => openModal());
+}
 
-  const form = new FormData(event.currentTarget);
+if ($("#closeModal")) {
+  $("#closeModal").addEventListener("click", closeModal);
+}
 
-  const appointment = {
-    id: Date.now(),
-    customer: String(form.get("customer")).trim(),
-    date: String(form.get("date")).trim(),
-    time: String(form.get("time")),
-    service: String(form.get("service")).trim(),
-    price: Number(form.get("price") || 0),
-    status: "waiting"
+if ($("#cancelModal")) {
+  $("#cancelModal").addEventListener("click", closeModal);
+}
+
+if (modal) {
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeModal();
+  });
+}
+
+// ثبت و ویرایش نوبت
+if ($("#appointmentForm")) {
+  $("#appointmentForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+
+    const customer = String(formData.get("customer") || "").trim();
+    const date = String(formData.get("date") || "").trim();
+    const service = String(formData.get("service") || "").trim();
+    const time = String(formData.get("time") || "");
+    const price = Number(formData.get("price") || 0);
+
+    if (!customer || !date || !service || !time) {
+      showToast("لطفاً اطلاعات ضروری را کامل کنید.");
+      return;
+    }
+
+    const oldAppointment = appointments.find(
+      item => item.id === editingId
+    );
+
+    const appointment = {
+      id: editingId || Date.now(),
+      customer,
+      date,
+      time,
+      service,
+      price,
+      status: oldAppointment?.status || "waiting"
+    };
+
+    if (editingId) {
+      appointments = appointments.map(item =>
+        item.id === editingId ? appointment : item
+      );
+
+      showToast("نوبت با موفقیت ویرایش شد.");
+    } else {
+      appointments.push(appointment);
+      showToast("نوبت با موفقیت ثبت شد.");
+    }
+
+    saveAppointments();
+    renderAllAppointments();
+    renderTodayAppointments();
+    updateStats();
+
+    event.currentTarget.reset();
+    closeModal();
+  });
+}
+
+// وضعیت نوبت
+function statusLabel(status) {
+  const labels = {
+    waiting: "در انتظار",
+    confirmed: "تأییدشده",
+    done: "تکمیل‌شده",
+    cancelled: "لغوشده"
   };
 
-  if (
-    !appointment.customer ||
-    !appointment.date ||
-    !appointment.time ||
-    !appointment.service
-  ) {
-    showToast("لطفاً اطلاعات ضروری را کامل کنید.");
-    return;
-  }
+  return labels[status] || "در انتظار";
+}
 
-  appointments.push(appointment);
+function statusClass(status) {
+  return {
+    waiting: "waiting",
+    confirmed: "confirmed",
+    done: "done",
+    cancelled: "waiting"
+  }[status] || "waiting";
+}
 
-  saveData();
-  renderAppointments();
-  updateStats();
+// ساخت ردیف نوبت
+function createAppointmentHTML(item, withActions = false) {
+  const actions = withActions ? `
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">
+      <button class="secondary-button" data-edit="${item.id}">
+        ویرایش
+      </button>
 
-  event.currentTarget.reset();
-  closeModal();
+      <select data-status="${item.id}" aria-label="وضعیت نوبت">
+        <option value="waiting" ${item.status === "waiting" ? "selected" : ""}>در انتظار</option>
+        <option value="confirmed" ${item.status === "confirmed" ? "selected" : ""}>تأییدشده</option>
+        <option value="done" ${item.status === "done" ? "selected" : ""}>تکمیل‌شده</option>
+        <option value="cancelled" ${item.status === "cancelled" ? "selected" : ""}>لغوشده</option>
+      </select>
 
-  showToast("نوبت با موفقیت ثبت شد.");
-});
+      <button class="secondary-button" data-delete="${item.id}">
+        حذف
+      </button>
+    </div>
+  ` : "";
 
-// نمایش نوبت‌ها
-function renderAppointments() {
-  const list = $("#appointmentList");
+  return `
+    <div class="appointment-row" style="display:block">
+      <div style="display:grid;grid-template-columns:48px 10px 36px minmax(70px,1fr) auto;align-items:center;gap:10px">
+        <div class="time">${safeText(item.time)}</div>
 
-  const today = todayPersian();
-
-  const todayItems = appointments.filter(item => {
-    return item.date === today;
-  });
-
-  if (todayItems.length === 0) {
-    list.innerHTML = '<div class="empty-state">برای امروز نوبتی ثبت نشده است.</div>';
-    return;
-  }
-
-  list.innerHTML = todayItems
-    .sort((a, b) => a.time.localeCompare(b.time))
-    .map(item => `
-      <div class="appointment-row">
-        <div class="time">${toPersian(item.time)}</div>
         <div class="timeline-dot green-dot"></div>
+
         <div class="customer-avatar green-bg">
-          ${escapeHTML(item.customer.charAt(0))}
+          ${safeText((item.customer || "?").charAt(0))}
         </div>
+
         <div class="customer-info">
-          <strong>${escapeHTML(item.customer)}</strong>
-          <span>${escapeHTML(item.service)}</span>
+          <strong>${safeText(item.customer)}</strong>
+          <span>${safeText(item.service)} · ${safeText(item.date)}</span>
         </div>
+
         <div class="appointment-meta">
-          <strong>${toPersian(item.price.toLocaleString("en-US"))}</strong>
-          <span class="status waiting">در انتظار</span>
+          <strong>${persianDigits(Number(item.price || 0).toLocaleString("en-US"))} تومان</strong>
+          <span class="status ${statusClass(item.status)}">
+            ${statusLabel(item.status)}
+          </span>
         </div>
       </div>
-    `).join("");
+
+      ${actions}
+    </div>
+  `;
 }
 
-// جلوگیری از ورود HTML ناخواسته
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+// نمایش نوبت‌های امروز
+function normalizeDate(value) {
+  return String(value || "")
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/-/g, "/")
+    .replace(/\s/g, "");
 }
 
-// محاسبه آمار
+function todayJalali() {
+  const parts = new Intl.DateTimeFormat("en-US-u-ca-persian", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
 
-function updateStats() {
-  const today = todayPersian();
+  const year = parts.find(p => p.type === "year").value;
+  const month = parts.find(p => p.type === "month").value;
+  const day = parts.find(p => p.type === "day").value;
 
-  const todayItems = appointments.filter(
-    item => item.date === today
+  return `${year}/${month.padStart(2, "0")}/${day.padStart(2, "0")}`;
+}
+
+function renderTodayAppointments() {
+  const list = $("#appointmentList");
+  if (!list) return;
+
+  const today = normalizeDate(todayJalali());
+
+  const todayItems = appointments.filter(item =>
+    normalizeDate(item.date) === today
   );
 
-  const pending = appointments.filter(
-    item => item.status === "waiting"
+  if (!todayItems.length) {
+    list.innerHTML = '<p>برای امروز نوبتی ثبت نشده است.</p>';
+    return;
+  }
+
+  list.innerHTML = [...todayItems]
+    .sort((a, b) => a.time.localeCompare(b.time))
+    .map(item => createAppointmentHTML(item))
+    .join("");
+}
+
+// نمایش همه نوبت‌ها
+function renderAllAppointments() {
+  const list = $("#allAppointmentsList");
+  if (!list) return;
+
+  const search = ($("#appointmentSearch")?.value || "")
+    .trim()
+    .toLocaleLowerCase("fa");
+
+  const filtered = appointments.filter(item =>
+    String(item.customer || "")
+      .toLocaleLowerCase("fa")
+      .includes(search)
+  );
+
+  if (!filtered.length) {
+    list.innerHTML = search
+      ? '<p style="text-align:center;padding:25px">نوبتی با این نام پیدا نشد.</p>'
+      : '<p style="text-align:center;padding:25px">هنوز نوبتی ثبت نشده است.</p>';
+
+    return;
+  }
+
+  filtered.sort((a, b) => {
+    const dateCompare = normalizeDate(b.date)
+      .localeCompare(normalizeDate(a.date));
+
+    return dateCompare || b.time.localeCompare(a.time);
+  });
+
+  list.innerHTML = filtered
+    .map(item => createAppointmentHTML(item, true))
+    .join("");
+}
+
+// جست‌وجو
+if ($("#appointmentSearch")) {
+  $("#appointmentSearch").addEventListener("input", renderAllAppointments);
+}
+
+// عملیات ویرایش و حذف
+if ($("#allAppointmentsList")) {
+  $("#allAppointmentsList").addEventListener("click", event => {
+    const editButton = event.target.closest("[data-edit]");
+    const deleteButton = event.target.closest("[data-delete]");
+
+    if (editButton) {
+      const item = appointments.find(
+        a => String(a.id) === editButton.dataset.edit
+      );
+
+      if (item) openModal(item);
+    }
+
+    if (deleteButton) {
+      const id = deleteButton.dataset.delete;
+
+      if (!confirm("آیا از حذف این نوبت مطمئن هستید؟")) return;
+
+      appointments = appointments.filter(
+        a => String(a.id) !== id
+      );
+
+      saveAppointments();
+      renderAllAppointments();
+      renderTodayAppointments();
+      updateStats();
+
+      showToast("نوبت حذف شد.");
+    }
+  });
+
+  // تغییر وضعیت
+  $("#allAppointmentsList").addEventListener("change", event => {
+    const select = event.target.closest("[data-status]");
+    if (!select) return;
+
+    const item = appointments.find(
+      a => String(a.id) === select.dataset.status
+    );
+
+    if (!item) return;
+
+    item.status = select.value;
+
+    saveAppointments();
+    renderAllAppointments();
+    renderTodayAppointments();
+    updateStats();
+
+    showToast("وضعیت نوبت تغییر کرد.");
+  });
+}
+
+// به‌روزرسانی آمار داشبورد
+function updateStats() {
+  const today = normalizeDate(todayJalali());
+
+  const todayItems = appointments.filter(item =>
+    normalizeDate(item.date) === today
+  );
+
+  const waiting = appointments.filter(item =>
+    item.status === "waiting"
+  );
+
+  const customers = new Set(
+    appointments.map(item => item.customer).filter(Boolean)
   );
 
   const income = todayItems
     .filter(item => item.status === "done")
-    .reduce((sum, item) => sum + item.price, 0);
+    .reduce((sum, item) => sum + Number(item.price || 0), 0);
 
-  const customers = new Set(
-    appointments.map(item => item.customer.trim())
+  const cards = $all(
+    "#dashboardPage .stats-grid .stat-card .stat-value"
   );
 
-  const setText = (selector, value) => {
-    const element = $(selector);
-    if (element) element.textContent = toPersian(value);
-  };
+  if (cards[0]) {
+    cards[0].textContent = persianDigits(todayItems.length);
+  }
 
-  setText("#todayAppointments", todayItems.length);
-  setText("#pendingAppointments", pending.length);
-  setText("#totalCustomers", customers.size);
-  setText("#todayIncome", income.toLocaleString("en-US"));
+  if (cards[1]) {
+    cards[1].textContent = persianDigits(waiting.length);
+  }
+
+  if (cards[2]) {
+    cards[2].textContent = persianDigits(customers.size);
+  }
+
+  if (cards[3]) {
+    cards[3].textContent =
+      persianDigits(income.toLocaleString("en-US"));
+  }
+
+  const navCount = $(".nav-count");
+
+  if (navCount) {
+    navCount.textContent = persianDigits(appointments.length);
+  }
 }
 
+// انتخاب ساعت و دقیقه
+const hourSelect = $("#hourSelect");
+const minuteSelect = $("#minuteSelect");
+const timeInput = $("#time");
 
-// راهنما و دوره آزمایشی
-$("#helpLink").addEventListener("click", event => {
-  event.preventDefault();
-  showToast("راهنمای نوبت‌یار به‌زودی اضافه می‌شود.");
-});
+if (hourSelect && hourSelect.options.length <= 1) {
+  for (let hour = 0; hour < 24; hour++) {
+    const value = String(hour).padStart(2, "0");
+    const option = document.createElement("option");
 
-$("#trialInfo").addEventListener("click", event => {
-  event.preventDefault();
-  showToast("دوره آزمایشی از اولین اجرای برنامه محاسبه می‌شود.");
-});
+    option.value = value;
+    option.textContent = value;
 
-// اجرای اولیه
-renderAppointments();
-updateStats();
-
-
-// =====================================
-// تقویم شمسی ایرانی
-// =====================================
-
-const calendar = $("#persianCalendar");
-const dateInput = $("#date");
-const calendarTitle = $("#calendarTitle");
-const calendarDays = $("#calendarDays");
-
-let calendarCursor = new Date();
-let selectedPersianDate = "";
-
-const persianFormatter = new Intl.DateTimeFormat(
-  "en-US-u-ca-persian",
-  {
-    year: "numeric",
-    month: "numeric",
-    day: "numeric"
+    hourSelect.appendChild(option);
   }
-);
-
-const persianMonthFormatter = new Intl.DateTimeFormat(
-  "fa-IR-u-ca-persian",
-  {
-    year: "numeric",
-    month: "long"
-  }
-);
-
-function getJalaliParts(date) {
-  const parts = persianFormatter.formatToParts(date);
-
-  return {
-    year: Number(parts.find(p => p.type === "year").value),
-    month: Number(parts.find(p => p.type === "month").value),
-    day: Number(parts.find(p => p.type === "day").value)
-  };
 }
 
-function getMonthDates(anchor) {
-  let firstDay = null;
-  const target = getJalaliParts(anchor);
+if (minuteSelect && minuteSelect.options.length <= 1) {
+  [0, 15, 30, 45].forEach(minute => {
+    const value = String(minute).padStart(2, "0");
+    const option = document.createElement("option");
 
-  for (let offset = -35; offset <= 5; offset++) {
-    const candidate = new Date(anchor);
-    candidate.setDate(candidate.getDate() + offset);
+    option.value = value;
+    option.textContent = value;
 
-    const parts = getJalaliParts(candidate);
-
-    if (
-      parts.year === target.year &&
-      parts.month === target.month &&
-      parts.day === 1
-    ) {
-      firstDay = candidate;
-      break;
-    }
-  }
-
-  if (!firstDay) return [];
-
-  const dates = [];
-
-  for (let i = 0; i < 32; i++) {
-    const date = new Date(firstDay);
-    date.setDate(firstDay.getDate() + i);
-
-    const parts = getJalaliParts(date);
-
-    if (
-      parts.year !== target.year ||
-      parts.month !== target.month
-    ) {
-      break;
-    }
-
-    dates.push({
-      date,
-      day: parts.day
-    });
-  }
-
-  return dates;
-}
-
-function formatJalaliDate(date) {
-  const parts = getJalaliParts(date);
-
-  return toPersian(
-    `${parts.year}/${String(parts.month).padStart(2, "0")}/${String(parts.day).padStart(2, "0")}`
-  );
-}
-
-function renderPersianCalendar() {
-  const dates = getMonthDates(calendarCursor);
-
-  calendarTitle.textContent =
-    persianMonthFormatter.format(calendarCursor);
-
-  calendarDays.replaceChildren();
-
-  if (!dates.length) return;
-
-  const firstWeekday = (dates[0].date.getDay() + 1) % 7;
-
-  for (let i = 0; i < firstWeekday; i++) {
-    const empty = document.createElement("span");
-    calendarDays.appendChild(empty);
-  }
-
-  const today = new Date();
-  const todayParts = getJalaliParts(today);
-
-  dates.forEach(item => {
-    const button = document.createElement("button");
-    const parts = getJalaliParts(item.date);
-
-    button.type = "button";
-    button.textContent = toPersian(item.day);
-
-    const isToday =
-      parts.year === todayParts.year &&
-      parts.month === todayParts.month &&
-      parts.day === todayParts.day;
-
-    if (isToday) {
-      button.classList.add("today");
-    }
-
-    if (formatJalaliDate(item.date) === selectedPersianDate) {
-      button.classList.add("selected");
-    }
-
-    button.addEventListener("click", () => {
-      selectedPersianDate = formatJalaliDate(item.date);
-      dateInput.value = selectedPersianDate;
-
-      calendar.classList.add("hidden");
-    });
-
-    calendarDays.appendChild(button);
+    minuteSelect.appendChild(option);
   });
 }
 
-// باز کردن تقویم
-dateInput.addEventListener("click", () => {
-  calendarCursor = new Date();
-  calendar.classList.remove("hidden");
-  renderPersianCalendar();
-});
-
-// ماه قبل
-$("#prevMonth").addEventListener("click", () => {
-  calendarCursor.setDate(calendarCursor.getDate() - 35);
-  renderPersianCalendar();
-});
-
-// ماه بعد
-$("#nextMonth").addEventListener("click", () => {
-  calendarCursor.setDate(calendarCursor.getDate() + 35);
-  renderPersianCalendar();
-});
-
-// بستن تقویم هنگام انتخاب تاریخ یا بستن فرم
-$("#appointmentForm").addEventListener("reset", () => {
-  calendar.classList.add("hidden");
-  selectedPersianDate = "";
-});
-
-// مقدار اولیه تاریخ
-dateInput.setAttribute("placeholder", "برای انتخاب تاریخ کلیک کنید");
-
-
-// انتخاب ساعت و دقیقه به فرمت ۲۴ ساعته
-
-const hourSelect = document.querySelector("#hourSelect");
-const minuteSelect = document.querySelector("#minuteSelect");
-const timeInput = document.querySelector("#time");
-
-// ساعت‌ها از 00 تا 23 با اعداد انگلیسی
-for (let hour = 0; hour < 24; hour++) {
-  const value = String(hour).padStart(2, "0");
-  const option = document.createElement("option");
-
-  option.value = value;
-  option.textContent = value;
-  hourSelect.appendChild(option);
-}
-
-// دقیقه‌ها با فاصله 15 دقیقه
-[0, 15, 30, 45].forEach(minute => {
-  const value = String(minute).padStart(2, "0");
-  const option = document.createElement("option");
-
-  option.value = value;
-  option.textContent = value;
-  minuteSelect.appendChild(option);
-});
-
-// ثبت ساعت انتخاب‌شده
 function updateSelectedTime() {
-  if (hourSelect.value !== "" && minuteSelect.value !== "") {
-    timeInput.value = `${hourSelect.value}:${minuteSelect.value}`;
-  } else {
-    timeInput.value = "";
-  }
+  if (!hourSelect || !minuteSelect || !timeInput) return;
+
+  timeInput.value =
+    hourSelect.value && minuteSelect.value
+      ? `${hourSelect.value}:${minuteSelect.value}`
+      : "";
 }
 
-hourSelect.addEventListener("change", updateSelectedTime);
-minuteSelect.addEventListener("change", updateSelectedTime);
+if (hourSelect) {
+  hourSelect.addEventListener("change", updateSelectedTime);
+}
 
-$("#appointmentForm").addEventListener("reset", () => {
-  hourSelect.value = "";
-  minuteSelect.value = "";
-  timeInput.value = "";
-});
+if (minuteSelect) {
+  minuteSelect.addEventListener("change", updateSelectedTime);
+}
+
+// راهنما
+if ($("#helpLink")) {
+  $("#helpLink").addEventListener("click", event => {
+    event.preventDefault();
+    showToast("راهنمای نوبت‌یار به‌زودی اضافه می‌شود.");
+  });
+}
+
+if ($("#trialInfo")) {
+  $("#trialInfo").addEventListener("click", event => {
+    event.preventDefault();
+    showToast("دوره آزمایشی از اولین اجرای برنامه محاسبه می‌شود.");
+  });
+}
+
+// اجرای اولیه
+renderTodayAppointments();
+renderAllAppointments();
+updateStats();
