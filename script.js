@@ -4,7 +4,7 @@
 const $ = (selector) => document.querySelector(selector);
 const $all = (selector) => [...document.querySelectorAll(selector)];
 
-const STORAGE_KEY = "nobatyar_appointments_v1";
+const STORAGE_KEY = "nobatyar_data_v1";
 const TRIAL_KEY = "nobatyar_trial_started_v1";
 
 let appointments = [];
