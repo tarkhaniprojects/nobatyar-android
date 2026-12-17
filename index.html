@@ -1,299 +1,1535 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b2d">
-  <meta name="description" content="نوبت‌یار؛ سامانه ساده مدیریت نوبت و مشتریان">
-  <title>نوبت‌یار | داشبورد مدیریت</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<title>نوبت‌یار | مدیریت نوبت‌ها</title>
+
+<style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{--navy:#101b2d;--navy2:#17263c;--teal:#18a999;--teal-dark:#128b7f;--ink:#1b2638;--muted:#8490a2;--line:#e9edf2;--bg:#f6f8fb;--white:#fff;--radius:16px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:14px}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{text-decoration:none;color:inherit}.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 0 0 auto;width:258px;background:var(--navy);color:#d8e0ec;padding:25px 17px 16px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:11px;padding:0 8px 27px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#22c9b4,#128b91);display:grid;place-items:center;color:white;font-size:24px;font-weight:800;box-shadow:0 7px 18px #0b988a55}.brand strong{display:block;font-size:18px;color:white}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#8ea1b8;margin-top:1px}.workspace{display:flex;align-items:center;gap:9px;padding:12px;background:#ffffff0b;border:1px solid #ffffff12;border-radius:13px;margin-bottom:23px}.workspace-avatar,.profile-avatar,.top-avatar{width:35px;height:35px;border-radius:11px;background:#d8f1ed;color:#168b7f;display:grid;place-items:center;font-weight:800}.workspace strong,.profile strong{display:block;color:#f5f7fa;font-size:11px}.workspace small,.profile small{display:block;color:#8fa0b5;font-size:9px;margin-top:3px}.chevron{margin-right:auto;color:#91a2b8}.nav-caption{display:block;color:#71839b;font-size:10px;padding:0 11px 9px}.nav-caption.second{margin-top:27px}.main-nav{display:flex;flex-direction:column;gap:5px}.nav-link{height:43px;border-radius:10px;display:flex;align-items:center;gap:12px;padding:0 12px;color:#aebbd0;font-size:12px;transition:.2s}.nav-link:hover{background:#ffffff0b;color:white}.nav-link.active{background:linear-gradient(90deg,#1bb6a2,#148e88);color:white;box-shadow:0 7px 18px #0e9e9140}.nav-icon{font-size:18px;width:20px;text-align:center}.nav-count{margin-right:auto;background:#ffffff27;border-radius:20px;padding:1px 8px;font-size:10px}.sidebar-bottom{margin-top:auto}.help-card{background:#1b2c44;border:1px solid #ffffff10;border-radius:13px;padding:14px;margin-bottom:15px}.help-icon{width:26px;height:26px;border-radius:8px;background:#ffffff14;color:#54d5c5;display:grid;place-items:center;margin-bottom:9px}.help-card strong{font-size:11px;color:#f1f5fa}.help-card p{font-size:9px;color:#9cabc0;margin:5px 0 9px}.help-card a{font-size:10px;color:#4bd0bf}.profile{border-top:1px solid #ffffff16;padding:15px 5px 0;display:flex;align-items:center;gap:9px}.profile-avatar{background:#e9e1ff;color:#7355b5}.dots{margin-right:auto;color:#8293a9;letter-spacing:2px}.main-content{margin-right:258px;min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px}.breadcrumb{font-size:11px;color:#929cad}.breadcrumb span{padding:0 9px;color:#c2c9d2}.breadcrumb strong{color:#344156;font-weight:600}.topbar-left,.topbar-right{display:flex;align-items:center;gap:18px}.today-date{font-size:11px;color:#657286}.icon-button{border:1px solid var(--line);background:#fff;width:35px;height:35px;border-radius:10px;color:#59677a;cursor:pointer;position:relative}.notification i{position:absolute;width:6px;height:6px;background:#f19b58;border:1px solid white;border-radius:50%;top:7px;left:8px}.top-avatar{border-radius:50%;width:34px;height:34px;background:#e9e1ff;color:#7355b5}.mobile-menu{display:none}.content-area{padding:31px 36px 20px;max-width:1600px;margin:auto}.welcome-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.eyebrow{font-size:10px;color:var(--teal-dark);font-weight:700;margin-bottom:5px}.welcome-row h1{font-size:23px;margin:0 0 5px;font-weight:800;color:#1b293d}.welcome-row p,.section-heading p,.panel-heading p{font-size:11px;color:#8a95a5;margin:0}.wave{color:#e9ae55;font-size:19px}.primary-button{border:0;background:var(--teal);color:white;border-radius:10px;padding:11px 17px;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 5px 13px #18a9992b;transition:.2s}.primary-button:hover{background:var(--teal-dark);transform:translateY(-1px)}.primary-button span{font-size:17px;vertical-align:-1px;margin-left:5px}.trial-banner{display:flex;align-items:center;gap:13px;background:linear-gradient(100deg,#e9faf7,#f3fbfa);border:1px solid #d4f0eb;border-radius:13px;padding:13px 16px;margin-bottom:27px}.trial-symbol{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#d3f3ed;color:#159b8d;font-size:20px}.trial-copy{display:flex;flex-direction:column;gap:3px}.trial-copy strong{font-size:11px;color:#176f68}.trial-copy span{font-size:10px;color:#71928f}.trial-days{margin-right:auto;text-align:center;padding:0 17px;border-right:1px solid #d1e9e5}.trial-days strong{display:block;color:#138e81;font-size:18px;line-height:1.2}.trial-days span{font-size:9px;color:#73928e}.trial-banner>a{font-size:10px;color:#138e81;font-weight:700}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section-heading h2,.panel-heading h2{font-size:14px;margin:0 0 4px;color:#263449}.date-chip{display:flex;align-items:center;gap:7px;background:white;border:1px solid var(--line);padding:8px 11px;border-radius:9px;font-size:10px;color:#69768a}.date-chip span:first-child{color:var(--teal)}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:21px}.stat-card,.panel{background:#fff;border:1px solid #edf0f4;border-radius:var(--radius);box-shadow:0 3px 12px #25385805}.stat-card{padding:16px 17px;min-height:126px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:#7c889a;font-size:10px}.stat-icon{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;font-size:16px}.purple{background:#f0eaff;color:#8967d2}.orange{background:#fff1e4;color:#e49a4d}.blue{background:#e9f2ff;color:#578bd2}.green{background:#e4f8f1;color:#28a981}.stat-value{font-size:23px;font-weight:800;color:#253248;margin:8px 0 4px;direction:rtl}.stat-value small{font-size:10px;font-weight:500;color:#8490a0}.stat-foot{display:flex;gap:7px;align-items:center;font-size:9px;color:#9aa4b1}.positive{color:#1ca783;font-weight:700}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:16px}.panel{padding:18px 19px}.panel-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.text-link{font-size:10px;color:var(--teal-dark);font-weight:700}.appointment-row{display:grid;grid-template-columns:48px 10px 36px minmax(90px,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f0f2f5}.appointment-row:last-child{border-bottom:0}.time{font-size:10px;color:#647187;font-weight:700;direction:ltr;text-align:right}.timeline-dot{width:7px;height:7px;border-radius:50%;position:relative}.timeline-dot:after{content:"";position:absolute;top:9px;right:3px;width:1px;height:42px;background:#edf0f4}.appointment-row:last-child .timeline-dot:after{display:none}.purple-dot{background:#9675d7}.blue-dot{background:#6b9cde}.green-dot{background:#36b68c}.orange-dot{background:#e8a354}.customer-avatar{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:12px}.peach{background:#fff0e9;color:#c77c61}.blue-bg{background:#eaf2ff;color:#5685c3}.green-bg{background:#e5f7ef;color:#399b78}.lilac{background:#f1ebff;color:#8c70c2}.customer-info,.appointment-meta{display:flex;flex-direction:column;gap:4px}.customer-info strong{font-size:10px;color:#354258}.customer-info span,.appointment-meta span{font-size:9px;color:#98a2b0}.appointment-meta{text-align:left}.appointment-meta strong{font-size:10px;color:#4b586c;direction:rtl}.status{display:inline-block;padding:3px 7px;border-radius:5px;width:max-content;margin-right:auto}.status.done{background:#e8f7ef;color:#26966d}.status.confirmed{background:#eaf2ff;color:#5584c4}.status.waiting{background:#fff4e7;color:#cb8b3f}.panel-footer{border-top:1px solid #f0f2f5;padding-top:11px;color:#a1aab6;font-size:9px}.legend-dot{display:inline-block;width:6px;height:6px;background:#b7c2d0;border-radius:50%;margin-left:5px}.quick-panel{padding-bottom:13px}.quick-action{width:100%;display:flex;align-items:center;gap:11px;padding:12px 0;border:0;border-bottom:1px solid #f0f2f5;background:transparent;text-align:right;cursor:pointer}.quick-action>span:nth-child(2){display:flex;flex-direction:column;gap:4px}.quick-action strong{font-size:10px;color:#39475b}.quick-action small{font-size:9px;color:#9aa4b1}.quick-action>b{margin-right:auto;color:#9ba7b4;font-weight:400}.quick-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px}.violet{background:#f0eaff;color:#8c6bd0}.cyan{background:#e5f8f7;color:#239d98}.amber{background:#fff3e3;color:#d79a49}.tip-box{display:flex;gap:9px;background:#f5f8fc;border-radius:10px;padding:11px;margin-top:14px}.tip-box>span{color:#d8a14e;font-size:17px}.tip-box strong{font-size:9px;color:#58677d}.tip-box p{font-size:9px;color:#96a1af;line-height:1.8;margin:3px 0 0}.footer{display:flex;justify-content:space-between;color:#a1aab6;font-size:9px;padding:22px 2px 0}.hidden{display:none!important}.placeholder-page{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}.placeholder-icon{width:60px;height:60px;border-radius:18px;background:#e2f6f2;color:var(--teal);display:grid;place-items:center;font-size:27px}.placeholder-page h2{font-size:19px;margin:17px 0 6px}.placeholder-page p{color:#8995a5;font-size:12px}.secondary-button{border:1px solid #dfe5eb;background:#fff;color:#536176;padding:10px 15px;border-radius:9px;font-size:11px;cursor:pointer}.placeholder-page .secondary-button{margin-top:15px}.modal-backdrop{position:fixed;inset:0;background:#101b2d88;z-index:50;display:grid;place-items:center;padding:16px}.modal{width:min(100%,480px);background:white;border-radius:17px;padding:22px;box-shadow:0 20px 60px #0b172c35}.modal-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:19px}.modal-header h2{font-size:17px;margin:0 0 4px}.modal-header p{font-size:10px;color:#8b97a7;margin:0}.close-button{border:0;background:#f2f4f7;color:#6e7b8c;border-radius:8px;width:30px;height:30px;font-size:21px;cursor:pointer}.modal form{display:flex;flex-direction:column;gap:13px}.modal label{display:flex;flex-direction:column;gap:6px;color:#536176;font-size:10px}.modal input{width:100%;border:1px solid #e2e7ed;border-radius:9px;padding:11px 12px;outline:none;color:#29364a;font-size:11px}.modal input:focus{border-color:#36b9a9;box-shadow:0 0 0 3px #36b9a91a}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:7px}.toast{position:fixed;bottom:22px;left:22px;background:#17263c;color:#fff;padding:12px 17px;border-radius:10px;font-size:11px;box-shadow:0 8px 24px #14233b30;opacity:0;transform:translateY(12px);transition:.25s;z-index:80;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:1100px){.sidebar{width:230px}.main-content{margin-right:230px}.content-area{padding:27px 24px}.topbar{padding:0 24px}.stats-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.sidebar{transform:translateX(100%);transition:transform .25s;width:270px;box-shadow:-10px 0 30px #14233b20}.sidebar.open{transform:translateX(0)}.main-content{margin-right:0}.topbar{height:60px;padding:0 15px}.mobile-menu{display:block}.topbar-left{gap:9px}.today-date{font-size:9px}.content-area{padding:23px 15px}.welcome-row{align-items:flex-start;gap:13px;flex-direction:column}.welcome-row h1{font-size:20px}.welcome-row p{font-size:10px;line-height:1.9}.welcome-row .primary-button{width:100%}.trial-banner{gap:9px;padding:11px}.trial-copy strong{font-size:9px}.trial-copy span{font-size:8px}.trial-days{padding:0 9px}.trial-banner>a{display:none}.stats-grid{gap:9px}.stat-card{padding:12px;min-height:116px}.stat-value{font-size:19px}.dashboard-grid{grid-template-columns:1fr}.appointment-row{grid-template-columns:42px 8px 32px minmax(75px,1fr) auto;gap:7px}.customer-avatar{width:31px;height:31px}.appointment-meta strong{font-size:9px}.customer-info strong{font-size:9px}.customer-info span{font-size:8px}.panel{padding:15px 12px}.footer{font-size:8px}.breadcrumb{font-size:10px}}
-@media(max-width:380px){.stats-grid{grid-template-columns:1fr 1fr}.stat-value{font-size:17px}.appointment-row{grid-template-columns:37px 7px 29px minmax(65px,1fr) auto;gap:5px}.appointment-meta strong{font-size:8px}}
 
-  </style>
-  <link rel="stylesheet" href="style.css">
+:root{
+  --navy:#101b2d;
+  --navy2:#203b57;
+  --teal:#16b8a6;
+  --bg:#f3f6fb;
+  --text:#17243a;
+  --muted:#758198;
+  --line:#e7edf4;
+  --white:#fff;
+  --red:#e45b67;
+  --green:#249b72;
+  --amber:#e6a23c;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  font-size:14px;
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+
+.app{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:245px 1fr;
+}
+
+.sidebar{
+  background:var(--navy);
+  color:white;
+  padding:24px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 8px;
+}
+
+.brand-icon{
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#22d3bd,#0b8d91);
+  display:grid;
+  place-items:center;
+  color:#062c35;
+  font-size:23px;
+  font-weight:800;
+}
+
+.brand h1{font-size:19px;margin:0}
+.brand small{color:#9eafc5;font-size:11px}
+
+.nav{display:grid;gap:7px}
+
+.nav button{
+  background:transparent;
+  color:#aebbd0;
+  text-align:right;
+  padding:12px 14px;
+  border-radius:11px;
+}
+
+.nav button.active,
+.nav button:hover{
+  background:#20334d;
+  color:white;
+}
+
+.side-note{
+  margin-top:auto;
+  background:#1a2b43;
+  border:1px solid #2a405e;
+  border-radius:14px;
+  padding:14px;
+  color:#c1cee0;
+  font-size:12px;
+  line-height:2;
+}
+
+.main{
+  min-width:0;
+  padding:28px clamp(16px,3vw,38px) 50px;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.topbar h2{margin:3px 0 0;font-size:23px}
+.eyebrow{color:var(--muted);font-size:12px}
+
+.today-label{
+  color:var(--muted);
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 14px;
+  font-size:12px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.welcome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:linear-gradient(110deg,#14243b,#203b57);
+  color:white;
+  border-radius:19px;
+  padding:23px 25px;
+  margin-bottom:22px;
+}
+
+.welcome h3{margin:0 0 5px;font-size:19px}
+.welcome p{margin:0;color:#b9c9dc;font-size:12px}
+
+.btn{
+  border-radius:10px;
+  padding:10px 16px;
+  font-weight:600;
+}
+
+.btn-primary{background:var(--teal);color:#062d30}
+.btn-primary:hover{background:#27cbb8}
+.btn-light{background:#edf3f7;color:#31435a}
+.btn-danger{background:#fff0f1;color:#c84a57}
+.btn-small{padding:7px 10px;font-size:12px}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:22px;
+}
+
+.stat{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:17px;
+}
+
+.stat-title{color:var(--muted);font-size:12px}
+.stat strong{
+  display:block;
+  font-size:25px;
+  margin-top:9px;
+  direction:ltr;
+  text-align:right;
+}
+
+.stat small{color:var(--muted);font-size:11px}
+
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(20,37,62,.04);
+}
+
+.panel-head{
+  padding:17px 19px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.panel-head h3{margin:0;font-size:15px}
+
+.table-wrap{overflow:auto}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:620px;
+}
+
+th,td{
+  text-align:right;
+  padding:13px 15px;
+  border-bottom:1px solid #edf1f5;
+  white-space:nowrap;
+}
+
+th{
+  font-size:11px;
+  color:var(--muted);
+  background:#fbfcfe;
+}
+
+td{font-size:12px}
+tbody tr:last-child td{border-bottom:0}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:32px 12px;
+}
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.search{
+  min-width:190px;
+  width:100%;
+  max-width:320px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+}
+
+.status{
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.waiting{background:#fff5e5;color:#ad741a}
+.confirmed{background:#e8f4ff;color:#2877b9}
+.done{background:#e8f8f1;color:#21845f}
+.cancelled{background:#fff0f1;color:#c34c59}
+
+.actions{display:flex;gap:6px}
+
+.icon-btn{
+  padding:6px 9px;
+  border-radius:8px;
+  background:#f0f4f8;
+  color:#506178;
+  font-size:12px;
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+
+.field label{
+  font-size:12px;
+  color:#536178;
+  font-weight:600;
+}
+
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  border:1px solid #dfe6ee;
+  border-radius:10px;
+  padding:11px 12px;
+  background:white;
+  color:var(--text);
+}
+
+.field textarea{min-height:80px;resize:vertical}
+
+.form-actions{
+  display:flex;
+  gap:9px;
+  margin-top:18px;
+}
+
+.modal-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0b1729a8;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal-backdrop.open{display:flex}
+
+.modal{
+  width:min(590px,100%);
+  max-height:92vh;
+  overflow:auto;
+  background:white;
+  border-radius:18px;
+}
+
+.modal-head{
+  padding:18px 22px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.modal-head h3{margin:0;font-size:16px}
+
+.modal-content{padding:20px 22px}
+
+.close{
+  background:#f0f3f7;
+  border-radius:9px;
+  width:32px;
+  height:32px;
+  font-size:19px;
+}
+
+.calendar{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+}
+
+.cal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.cal-head button{
+  background:#eef4f7;
+  border-radius:8px;
+  padding:6px 10px;
+}
+
+.cal-title{font-weight:700}
+
+.cal-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:4px;
+  text-align:center;
+}
+
+.cal-grid span,
+.cal-grid button{
+  padding:8px 2px;
+  font-size:11px;
+}
+
+.cal-grid .weekday{color:var(--muted);font-weight:700}
+
+.cal-grid button{
+  background:#f5f8fb;
+  border-radius:8px;
+}
+
+.cal-grid button.selected{
+  background:var(--teal);
+  color:#073a39;
+}
+
+.notice{
+  font-size:11px;
+  color:var(--muted);
+  line-height:2;
+  margin-top:12px;
+}
+
+.toast{
+  position:fixed;
+  bottom:22px;
+  left:22px;
+  background:#14243b;
+  color:white;
+  padding:12px 18px;
+  border-radius:11px;
+  z-index:20;
+  opacity:0;
+  transform:translateY(12px);
+  transition:.25s;
+  pointer-events:none;
+}
+
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{padding:12px 14px;gap:12px}
+  .brand-icon{width:36px;height:36px}
+  .brand h1{font-size:16px}
+  .nav{display:flex;overflow:auto}
+  .nav button{white-space:nowrap;padding:9px 11px;font-size:12px}
+  .side-note{display:none}
+  .main{padding-top:18px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:560px){
+  .topbar h2{font-size:19px}
+  .today-label{font-size:10px;padding:8px}
+  .welcome{padding:17px;flex-wrap:wrap}
+  .welcome h3{font-size:16px}
+  .stats{gap:9px}
+  .stat{padding:13px}
+  .stat strong{font-size:21px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .panel-head{align-items:flex-start;flex-direction:column}
+  .toolbar{width:100%}
+  .search{max-width:none}
+}
+</style>
 </head>
+
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="brand-mark">ن</div>
-        <div><strong>نوبت‌یار</strong><small>NOBATYAR</small></div>
-      </div>
-      <div class="workspace">
-        <div class="workspace-avatar">آ</div>
-        <div><strong id="businessName">آرایشگاه آناهیتا</strong><small>پنل مدیریت کسب‌وکار</small></div>
-        <span class="chevron">⌄</span>
-      </div>
-      <nav class="main-nav" aria-label="منوی اصلی">
-        <span class="nav-caption">مدیریت</span>
-        <a class="nav-link active" href="#" data-page="dashboard"><span class="nav-icon">▦</span>داشبورد</a>
-        <a class="nav-link" href="#" data-page="appointments"><span class="nav-icon">▣</span>نوبت‌ها <b class="nav-count">۴</b></a>
-        <a class="nav-link" href="#" data-page="customers"><span class="nav-icon">♙</span>مشتریان</a>
-        <a class="nav-link" href="#" data-page="services"><span class="nav-icon">✳</span>خدمات</a>
-        <span class="nav-caption second">تنظیمات کسب‌وکار</span>
-        <a class="nav-link" href="#" data-page="schedule"><span class="nav-icon">◷</span>ساعات کاری</a>
-        <a class="nav-link" href="#" data-page="reports"><span class="nav-icon">▤</span>گزارش‌ها</a>
-        <a class="nav-link" href="#" data-page="settings"><span class="nav-icon">⚙</span>تنظیمات</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="help-card">
-          <div class="help-icon">؟</div>
-          <strong>به راهنمایی نیاز دارید؟</strong>
-          <p>راهنمای شروع کار با نوبت‌یار</p>
-          <a href="#" id="helpLink">مشاهده راهنما ←</a>
-        </div>
-        <div class="profile">
-          <div class="profile-avatar">م</div>
-          <div><strong>مدیر کسب‌وکار</strong><small>حساب آزمایشی</small></div>
-          <span class="dots">•••</span>
-        </div>
-      </div>
-    </aside>
 
-    <main class="main-content">
-      <header class="topbar">
-        <div class="topbar-right">
-          <button class="icon-button mobile-menu" id="menuToggle" aria-label="باز کردن منو">☰</button>
-          <div class="breadcrumb">مدیریت <span>/</span> <strong id="pageTitle">داشبورد</strong></div>
-        </div>
-        <div class="topbar-left">
-          <div class="today-date" id="todayDate">در حال دریافت تاریخ...</div>
-          <button class="icon-button notification" aria-label="اعلان‌ها">♧<i></i></button>
-          <div class="top-avatar">م</div>
-        </div>
-      </header>
+<div class="app">
 
-      <section class="content-area" id="dashboardPage">
-        <div class="welcome-row">
-          <div>
-            <div class="eyebrow">داشبورد مدیریت</div>
-            <h1>روز بخیر، مدیر عزیز <span class="wave">✦</span></h1>
-            <p>اینجا می‌توانید وضعیت نوبت‌ها و عملکرد کسب‌وکارتان را بررسی کنید.</p>
-          </div>
-          <button class="primary-button" id="newAppointmentBtn"><span>＋</span> ثبت نوبت جدید</button>
-        </div>
-
-        <div class="trial-banner" id="trialBanner">
-          <div class="trial-symbol">◷</div>
-          <div class="trial-copy"><strong>دوره آزمایشی شما فعال است</strong><span id="trialText">۷ روز استفاده رایگان از امکانات نوبت‌یار</span></div>
-          <div class="trial-days"><strong id="trialDays">۷</strong><span>روز باقی‌مانده</span></div>
-          <a href="#" id="trialInfo">جزئیات دوره ←</a>
-        </div>
-
-        <div class="section-heading">
-          <div><h2>نمای کلی امروز</h2><p>خلاصه‌ای از فعالیت‌های کسب‌وکار شما</p></div>
-          <div class="date-chip"><span>▦</span><span id="todayChip">امروز</span></div>
-        </div>
-
-        <div class="stats-grid">
-          <article class="stat-card">
-            <div class="stat-top"><span>نوبت‌های امروز</span><span class="stat-icon purple">▣</span></div>
-            <div class="stat-value">۱۲ <small>نوبت</small></div>
-            <div class="stat-foot"><span class="positive">↑ ۲۵٪</span><span>نسبت به روز گذشته</span></div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>نوبت‌های در انتظار</span><span class="stat-icon orange">◷</span></div>
-            <div class="stat-value">۰۳ <small>نوبت</small></div>
-            <div class="stat-foot"><span class="muted">نیازمند پیگیری</span></div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>مشتریان ثبت‌شده</span><span class="stat-icon blue">♙</span></div>
-            <div class="stat-value">۱۴۸ <small>نفر</small></div>
-            <div class="stat-foot"><span class="positive">↑ ۱۲ نفر</span><span>در این ماه</span></div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-top"><span>درآمد امروز</span><span class="stat-icon green">↗</span></div>
-            <div class="stat-value">۳,۸۵۰,۰۰۰ <small>تومان</small></div>
-            <div class="stat-foot"><span class="positive">↑ ۸٪</span><span>نسبت به روز گذشته</span></div>
-          </article>
-        </div>
-
-        <div class="dashboard-grid">
-          <section class="panel appointments-panel">
-            <div class="panel-heading">
-              <div><h2>نوبت‌های امروز</h2><p>برنامه مراجعه مشتریان</p></div>
-              <a href="#" class="text-link" data-page-link="appointments">مشاهده همه ←</a>
-            </div>
-            <div class="appointment-list" id="appointmentList">
-              <div class="appointment-row">
-                <div class="time">۰۹:۰۰</div><div class="timeline-dot purple-dot"></div>
-                <div class="customer-avatar peach">ن</div><div class="customer-info"><strong>نگار محمدی</strong><span>اصلاح و کوتاهی مو</span></div>
-                <div class="appointment-meta"><strong>۴۵۰,۰۰۰</strong><span class="status done">تکمیل‌شده</span></div>
-              </div>
-              <div class="appointment-row">
-                <div class="time">۱۰:۳۰</div><div class="timeline-dot blue-dot"></div>
-                <div class="customer-avatar blue-bg">س</div><div class="customer-info"><strong>سارا احمدی</strong><span>رنگ و مش مو</span></div>
-                <div class="appointment-meta"><strong>۱,۸۰۰,۰۰۰</strong><span class="status confirmed">تأییدشده</span></div>
-              </div>
-              <div class="appointment-row">
-                <div class="time">۱۲:۰۰</div><div class="timeline-dot green-dot"></div>
-                <div class="customer-avatar green-bg">م</div><div class="customer-info"><strong>مریم رضایی</strong><span>آبرسانی و مراقبت پوست</span></div>
-                <div class="appointment-meta"><strong>۷۵۰,۰۰۰</strong><span class="status waiting">در انتظار</span></div>
-              </div>
-              <div class="appointment-row">
-                <div class="time">۱۴:۳۰</div><div class="timeline-dot orange-dot"></div>
-                <div class="customer-avatar lilac">ف</div><div class="customer-info"><strong>فاطمه کریمی</strong><span>کوتاهی مو</span></div>
-                <div class="appointment-meta"><strong>۳۵۰,۰۰۰</strong><span class="status confirmed">تأییدشده</span></div>
-              </div>
-            </div>
-            <div class="panel-footer"><span class="legend-dot"></span> زمان‌بندی نمونه برای نمایش اولیه</div>
-          </section>
-
-          <section class="panel quick-panel">
-            <div class="panel-heading"><div><h2>دسترسی سریع</h2><p>کارهای پرکاربرد</p></div></div>
-            <button class="quick-action" id="quickNew"><span class="quick-icon violet">＋</span><span><strong>ثبت نوبت جدید</strong><small>افزودن نوبت برای مشتری</small></span><b>←</b></button>
-            <button class="quick-action" data-page-link="customers"><span class="quick-icon cyan">♙</span><span><strong>افزودن مشتری</strong><small>ثبت اطلاعات مشتری جدید</small></span><b>←</b></button>
-            <button class="quick-action" data-page-link="services"><span class="quick-icon amber">✳</span><span><strong>تعریف خدمات</strong><small>مدیریت خدمات و قیمت‌ها</small></span><b>←</b></button>
-            <div class="tip-box"><span>✦</span><div><strong>یک پیشنهاد کوچک</strong><p>با ثبت ساعات کاری، زمان‌های قابل رزرو را دقیق‌تر مدیریت کنید.</p></div></div>
-          </section>
-        </div>
-        <footer class="footer"><span>© ۱۴۰۵ نوبت‌یار | محصولی از آرتاوب</span><span>نسخه نمایشی ۰.۱</span></footer>
-      </section>
-      
-<section class="content-area hidden" id="appointmentsPage">
-
-  <div class="welcome-row">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">ن</div>
     <div>
-      <div class="eyebrow">مدیریت نوبت‌ها</div>
-      <h1>همه نوبت‌ها</h1>
-      <p>مشاهده و مدیریت نوبت‌های ثبت‌شده</p>
+      <h1>نوبت‌یار</h1>
+      <small>مدیریت هوشمند نوبت‌ها</small>
     </div>
+  </div>
 
-    <button class="primary-button" id="appointmentsNewBtn">
+  <nav class="nav">
+    <button class="active" data-page="dashboard">▦ داشبورد</button>
+    <button data-page="appointments">▤ همه نوبت‌ها</button>
+    <button data-page="customers">♙ مشتریان</button>
+    <button data-page="reports">▥ گزارش‌ها</button>
+    <button data-page="settings">⚙ تنظیمات</button>
+  </nav>
+
+  <div class="side-note">
+    <b>نوبت‌یار</b><br>
+    اطلاعات شما روی همین دستگاه ذخیره می‌شود.
+    برای جلوگیری از ازدست‌رفتن اطلاعات، نسخه پشتیبان بگیرید.
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div>
+    <div class="eyebrow">فضای کاری شما</div>
+    <h2 id="pageTitle">داشبورد</h2>
+  </div>
+  <div class="today-label" id="todayLabel"></div>
+</header>
+
+<!-- داشبورد -->
+<section class="page active" id="dashboardPage">
+
+  <div class="welcome">
+    <div>
+      <h3>به نوبت‌یار خوش آمدید</h3>
+      <p>نوبت‌ها و مشتریان خود را ساده و منظم مدیریت کنید.</p>
+    </div>
+    <button class="btn btn-primary" id="newAppointmentBtn">
       ＋ ثبت نوبت جدید
     </button>
   </div>
 
-  <div class="panel">
-    <div class="panel-heading">
-      <div>
-        <h2>فهرست نوبت‌ها</h2>
-        <p>تمام نوبت‌های ثبت‌شده</p>
-      </div>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-title">نوبت‌های امروز</div>
+      <strong id="todayCount">۰</strong>
+      <small>بر اساس تاریخ امروز</small>
     </div>
 
-    <input
-      type="text"
-      id="appointmentSearch"
-      placeholder="جست‌وجوی نام مشتری..."
-    >
+    <div class="stat">
+      <div class="stat-title">در انتظار</div>
+      <strong id="waitingCount">۰</strong>
+      <small>نوبت‌های نیازمند پیگیری</small>
+    </div>
 
- <div id="allAppointmentsList">
-  <p style="text-align:center;padding:25px">
-    هنوز نوبتی ثبت نشده است.
-  </p>
-</div>
+    <div class="stat">
+      <div class="stat-title">مشتریان</div>
+      <strong id="customerCount">۰</strong>
+      <small>تعداد مشتریان یکتا</small>
+    </div>
+
+    <div class="stat">
+      <div class="stat-title">درآمد امروز</div>
+      <strong id="todayRevenue">۰</strong>
+      <small>تومان</small>
+    </div>
   </div>
 
+  <div class="panel">
+    <div class="panel-head">
+      <h3>نوبت‌های امروز</h3>
+      <button class="btn btn-light btn-small" data-goto="appointments">
+        مشاهده همه
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>مشتری</th>
+            <th>ساعت</th>
+            <th>خدمت</th>
+            <th>مبلغ</th>
+            <th>وضعیت</th>
+          </tr>
+        </thead>
+        <tbody id="todayAppointmentsBody"></tbody>
+      </table>
+      <div class="empty" id="todayEmpty" hidden>
+        برای امروز نوبتی ثبت نشده است.
+      </div>
+    </div>
+  </div>
 </section>
 
-      <section class="placeholder-page hidden" id="placeholderPage">
-        <div class="placeholder-icon">✦</div><h2 id="placeholderTitle">این بخش در حال آماده‌سازی است</h2>
-        <p>در مراحل بعدی توسعه نوبت‌یار، این قسمت را به‌صورت کامل پیاده‌سازی می‌کنیم.</p>
-        <button class="secondary-button" id="backDashboard">بازگشت به داشبورد</button>
-      </section>
-    </main>
-  </div>
-
-  <div class="modal-backdrop hidden" id="appointmentModal">
-    <div class="modal">
-      <div class="modal-header"><div><h2>ثبت نوبت جدید</h2><p>اطلاعات اولیه نوبت را وارد کنید.</p></div><button class="close-button" id="closeModal">×</button></div>
-     
-<form id="appointmentForm">
-  <div class="form-group">
-    <label for="customer">نام مشتری</label>
-    <input
-      type="text"
-      id="customer"
-      name="customer"
-      placeholder="نام و نام خانوادگی"
-      required
-    >
-  </div>
-
-  <div class="form-group">
-    <label for="date">تاریخ نوبت</label>
-    <input
-      type="text"
-      id="date"
-      name="date"
-      placeholder="انتخاب تاریخ"
-      readonly
-      required
-    >
-    <div id="persianCalendar" class="persian-calendar hidden">
-      <div class="calendar-header">
-        <button type="button" id="prevMonth">‹</button>
-        <strong id="calendarTitle"></strong>
-        <button type="button" id="nextMonth">›</button>
+<!-- فهرست نوبت‌ها -->
+<section class="page" id="appointmentsPage">
+  <div class="panel">
+    <div class="panel-head">
+      <h3>فهرست نوبت‌ها</h3>
+      <div class="toolbar">
+        <input class="search" id="appointmentSearch"
+          placeholder="جست‌وجوی نام مشتری یا خدمت...">
+        <button class="btn btn-primary" id="appointmentsNewBtn">
+          ＋ ثبت نوبت
+        </button>
       </div>
-     <div class="calendar-weekdays">
-  <span>شنبه</span>
-  <span>یکشنبه</span>
-  <span>دوشنبه</span>
-  <span>سه‌شنبه</span>
-  <span>چهارشنبه</span>
-  <span>پنجشنبه</span>
-  <span>جمعه</span>
-</div>
-      <div id="calendarDays" class="calendar-days"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>مشتری</th>
+            <th>تاریخ</th>
+            <th>ساعت</th>
+            <th>خدمت</th>
+            <th>مبلغ</th>
+            <th>وضعیت</th>
+            <th>عملیات</th>
+          </tr>
+        </thead>
+        <tbody id="allAppointmentsList"></tbody>
+      </table>
+      <div class="empty" id="appointmentsEmpty" hidden>
+        هنوز نوبتی ثبت نشده است.
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="form-group">
-  <label>ساعت نوبت</label>
-
-  <div class="form-grid">
-    <select id="hourSelect" required>
-      <option value="">ساعت</option>
-    </select>
-
-    <select id="minuteSelect" required>
-      <option value="">دقیقه</option>
-    </select>
-  </div>
-
-  <input type="hidden" id="time" name="time">
-  <small>ساعت را به‌صورت ۲۴ ساعته انتخاب کنید؛ مثلاً ۱۴:۳۰</small>
-</div>
-
-  <div class="form-group">
-    <label for="service">نوع خدمت</label>
-    <input
-      type="text"
-      id="service"
-      name="service"
-      placeholder="مثلاً مشاوره"
-      required
-    >
-  </div>
-
-  <div class="form-group">
-    <label for="price">مبلغ (تومان)</label>
-    <input
-      type="number"
-      id="price"
-      name="price"
-      min="0"
-      placeholder="مبلغ به تومان"
-    >
-  </div>
-
-  <div class="modal-actions">
-    <button type="submit" class="btn-primary">ثبت نوبت</button>
-    <button type="button" id="cancelModal" class="btn-secondary">انصراف</button>
-  </div>
-</form>
-
-      
+<!-- مشتریان -->
+<section class="page" id="customersPage">
+  <div class="panel">
+    <div class="panel-head"><h3>مشتریان</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>نام مشتری</th>
+            <th>تعداد نوبت</th>
+            <th>مجموع مبالغ</th>
+          </tr>
+        </thead>
+        <tbody id="customersList"></tbody>
+      </table>
+      <div class="empty" id="customersEmpty" hidden>
+        هنوز اطلاعاتی برای نمایش وجود ندارد.
+      </div>
     </div>
   </div>
-  <div class="toast" id="toast" role="status"></div>
-<script src="script.js?v=2"></script>
+</section>
+
+<!-- گزارش‌ها -->
+<section class="page" id="reportsPage">
+  <div class="panel">
+    <div class="panel-head"><h3>گزارش‌ها</h3></div>
+    <div style="padding:18px">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-title">کل نوبت‌ها</div>
+          <strong id="totalCount">۰</strong>
+        </div>
+        <div class="stat">
+          <div class="stat-title">انجام‌شده</div>
+          <strong id="doneCount">۰</strong>
+        </div>
+        <div class="stat">
+          <div class="stat-title">لغوشده</div>
+          <strong id="cancelledCount">۰</strong>
+        </div>
+        <div class="stat">
+          <div class="stat-title">مجموع مبالغ</div>
+          <strong id="totalRevenue">۰</strong>
+        </div>
+      </div>
+      <button class="btn btn-light" id="exportBtn">
+        دریافت نسخه پشتیبان JSON
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- تنظیمات -->
+<section class="page" id="settingsPage">
+  <div class="panel">
+    <div class="panel-head"><h3>تنظیمات و پشتیبان‌گیری</h3></div>
+    <div style="padding:20px">
+      <p>اطلاعات نوبت‌یار در حافظه مرورگر همین دستگاه نگهداری می‌شود.</p>
+
+      <button class="btn btn-primary" id="backupBtn">
+        دریافت نسخه پشتیبان
+      </button>
+
+      <label class="btn btn-light" for="restoreFile"
+        style="display:inline-block;margin-right:8px">
+        بازیابی نسخه پشتیبان
+      </label>
+
+      <input id="restoreFile" type="file"
+        accept="application/json,.json" hidden>
+
+      <p class="notice">
+        بازیابی، اطلاعات فعلی را با اطلاعات فایل پشتیبان جایگزین می‌کند.
+        پیش از بازیابی از اطلاعات فعلی خروجی بگیرید.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- پنجره ثبت و ویرایش -->
+<div class="modal-backdrop" id="appointmentModal">
+  <div class="modal">
+
+    <div class="modal-head">
+      <h3 id="modalTitle">ثبت نوبت جدید</h3>
+      <button class="close" id="closeModal">×</button>
+    </div>
+
+    <div class="modal-content">
+      <form id="appointmentForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="customer">نام مشتری *</label>
+            <input id="customer" required maxlength="80"
+              placeholder="نام و نام خانوادگی">
+          </div>
+
+          <div class="field">
+            <label for="service">نوع خدمت *</label>
+            <input id="service" required maxlength="100"
+              placeholder="مثلاً مشاوره">
+          </div>
+
+          <div class="field">
+            <label for="date">تاریخ نوبت شمسی *</label>
+            <input id="date" required placeholder="۱۴۰۵/۰۹/۲۶"
+              autocomplete="off">
+
+            <div class="calendar">
+              <div class="cal-head">
+                <button type="button" id="prevMonth">ماه قبل</button>
+                <span class="cal-title" id="calendarTitle"></span>
+                <button type="button" id="nextMonth">ماه بعد</button>
+              </div>
+              <div class="cal-grid" id="calendarDays"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>ساعت نوبت *</label>
+            <div style="display:flex;gap:8px">
+              <select id="hourSelect" style="flex:1"></select>
+              <select id="minuteSelect" style="flex:1"></select>
+            </div>
+            <input id="time" type="hidden">
+          </div>
+
+          <div class="field">
+            <label for="price">مبلغ (تومان)</label>
+            <input id="price" type="number" min="0"
+              inputmode="numeric" placeholder="مثلاً ۵۰۰۰۰۰">
+          </div>
+
+          <div class="field">
+            <label for="status">وضعیت</label>
+            <select id="status">
+              <option value="waiting">در انتظار</option>
+              <option value="confirmed">تأییدشده</option>
+              <option value="done">انجام‌شده</option>
+              <option value="cancelled">لغوشده</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="notes">توضیحات (اختیاری)</label>
+            <textarea id="notes" placeholder="توضیحات تکمیلی..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="saveAppointmentBtn">
+            ذخیره نوبت
+          </button>
+          <button class="btn btn-light" type="button" id="cancelModal">
+            انصراف
+          </button>
+        </div>
+
+        <p class="notice">
+          تاریخ با تقویم شمسی انتخاب می‌شود.
+          ساعت و دقیقه به‌صورت ۲۴ ساعته هستند.
+        </p>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* تنظیمات ذخیره‌سازی */
+const STORAGE_KEY = "nobatyar_data_v1";
+const TRIAL_KEY = "nobatyar_trial_started_v1";
+
+let appointments = [];
+let editingId = null;
+let viewYear = 1405;
+let viewMonth = 9;
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+
+const statusText = {
+  waiting: "در انتظار",
+  confirmed: "تأییدشده",
+  done: "انجام‌شده",
+  cancelled: "لغوشده"
+};
+
+const statusClass = {
+  waiting: "waiting",
+  confirmed: "confirmed",
+  done: "done",
+  cancelled: "cancelled"
+};
+
+function toEnglish(value) {
+  return String(value ?? "")
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
+
+function toPersian(value) {
+  return String(value).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+function money(value) {
+  return Number(value || 0).toLocaleString("en-US");
+}
+
+/*
+  تاریخ‌های قبلی ممکن است در دو قالب ذخیره شده باشند:
+  ۱۴۰۵/۰۹/۲۶ یا ۲۶/۰۹/۱۴۰۵
+  هر دو قالب به قالب سال/ماه/روز تبدیل می‌شوند.
+*/
+function normalizeDate(value) {
+  if (!value) return "";
+
+  let s = toEnglish(value).trim().replace(/[.-]/g, "/");
+  const parts = s.split("/").map(x => x.trim());
+
+  if (parts.length !== 3) return s;
+
+  if (parts[0].length === 4) {
+    return `${parts[0]}/${parts[1].padStart(2,"0")}/${parts[2].padStart(2,"0")}`;
+  }
+
+  if (parts[2].length === 4) {
+    return `${parts[2]}/${parts[1].padStart(2,"0")}/${parts[0].padStart(2,"0")}`;
+  }
+
+  return s;
+}
+
+/* خواندن داده‌های ذخیره‌شده قبلی */
+function loadAppointments() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if (raw !== null) {
+      const data = JSON.parse(raw);
+
+      if (Array.isArray(data)) return data;
+      if (data && Array.isArray(data.appointments)) {
+        return data.appointments;
+      }
+    }
+
+    /*
+      اگر داده‌ای در کلید اصلی نبود،
+      کلید قدیمی بررسی می‌شود.
+      داده قدیمی حذف نمی‌شود.
+    */
+    const oldData = localStorage.getItem("nobatyar_appointments_v1");
+
+    if (oldData) {
+      const parsed = JSON.parse(oldData);
+      if (Array.isArray(parsed)) return parsed;
+    }
+
+  } catch (error) {
+    console.error("خطا در خواندن اطلاعات:", error);
+  }
+
+  return [];
+}
+
+/* ذخیره اطلاعات */
+function saveAppointments() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appointments));
+  } catch (error) {
+    console.error(error);
+    showToast("خطا در ذخیره اطلاعات مرورگر");
+  }
+}
+
+/* تاریخ امروز شمسی */
+function getTodayPersian() {
+  const parts = new Intl.DateTimeFormat(
+    "en-US-u-ca-persian",
+    {year:"numeric",month:"2-digit",day:"2-digit"}
+  ).formatToParts(new Date());
+
+  const get = type => parts.find(p => p.type === type)?.value || "";
+
+  return `${get("year")}/${get("month").padStart(2,"0")}/${get("day").padStart(2,"0")}`;
+}
+
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
+
+/* تغییر صفحات */
+function setPage(name) {
+  const pages = ["dashboard","appointments","customers","reports","settings"];
+
+  if (!pages.includes(name)) name = "dashboard";
+
+  $$(".page").forEach(page => page.classList.remove("active"));
+  $(`#${name}Page`).classList.add("active");
+
+  $$(".nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === name);
+  });
+
+  const titles = {
+    dashboard:"داشبورد",
+    appointments:"همه نوبت‌ها",
+    customers:"مشتریان",
+    reports:"گزارش‌ها",
+    settings:"تنظیمات"
+  };
+
+  $("#pageTitle").textContent = titles[name];
+
+  renderAll();
+}
+
+/* نمایش وضعیت */
+function renderStatus(status) {
+  const key = statusClass[status] ? status : "waiting";
+
+  return `<span class="status ${statusClass[key]}">
+    ${statusText[key]}
+  </span>`;
+}
+
+/* داشبورد */
+function renderDashboard() {
+  const today = getTodayPersian();
+
+  const todayItems = appointments.filter(a =>
+    normalizeDate(a.date) === today
+  );
+
+  const uniqueCustomers = new Set(
+    appointments.map(a => String(a.customer || "").trim()).filter(Boolean)
+  );
+
+  $("#todayCount").textContent = toPersian(todayItems.length);
+
+  $("#waitingCount").textContent = toPersian(
+    appointments.filter(a => a.status === "waiting").length
+  );
+
+  $("#customerCount").textContent = toPersian(uniqueCustomers.size);
+
+  const revenue = todayItems
+    .filter(a => a.status !== "cancelled")
+    .reduce((sum, a) => sum + (Number(a.price) || 0), 0);
+
+  $("#todayRevenue").textContent = toPersian(money(revenue));
+
+  const body = $("#todayAppointmentsBody");
+  body.innerHTML = "";
+
+  todayItems.sort((a,b) => String(a.time).localeCompare(String(b.time)));
+
+  todayItems.forEach(a => {
+    body.insertAdjacentHTML("beforeend", `
+      <tr>
+        <td>${escapeHTML(a.customer)}</td>
+        <td dir="ltr">${escapeHTML(a.time)}</td>
+        <td>${escapeHTML(a.service)}</td>
+        <td dir="ltr">${money(a.price)}</td>
+        <td>${renderStatus(a.status)}</td>
+      </tr>
+    `);
+  });
+
+  $("#todayEmpty").hidden = todayItems.length !== 0;
+}
+
+/* فهرست نوبت‌ها */
+function renderAppointments() {
+  const query = $("#appointmentSearch").value.trim().toLowerCase();
+
+  const filtered = appointments.filter(a => {
+    const text = [
+      a.customer,
+      a.service,
+      a.date,
+      a.time
+    ].join(" ").toLowerCase();
+
+    return text.includes(query);
+  });
+
+  const body = $("#allAppointmentsList");
+  body.innerHTML = "";
+
+  filtered.sort((a,b) =>
+    normalizeDate(b.date).localeCompare(normalizeDate(a.date))
+  );
+
+  filtered.forEach(a => {
+    body.insertAdjacentHTML("beforeend", `
+      <tr>
+        <td>${escapeHTML(a.customer)}</td>
+        <td>${escapeHTML(toPersian(a.date))}</td>
+        <td dir="ltr">${escapeHTML(a.time)}</td>
+        <td>${escapeHTML(a.service)}</td>
+        <td dir="ltr">${money(a.price)}</td>
+        <td>${renderStatus(a.status)}</td>
+        <td>
+          <div class="actions">
+            <button class="icon-btn" data-edit="${escapeHTML(a.id)}">ویرایش</button>
+            <button class="icon-btn" data-status="${escapeHTML(a.id)}">وضعیت</button>
+            <button class="icon-btn" data-delete="${escapeHTML(a.id)}">حذف</button>
+          </div>
+        </td>
+      </tr>
+    `);
+  });
+
+  $("#appointmentsEmpty").hidden = filtered.length !== 0;
+}
+
+/* فهرست مشتریان */
+function renderCustomers() {
+  const customers = new Map();
+
+  appointments.forEach(a => {
+    const name = String(a.customer || "").trim();
+    if (!name) return;
+
+    const item = customers.get(name) || {count:0,total:0};
+
+    item.count++;
+    item.total += Number(a.price) || 0;
+
+    customers.set(name,item);
+  });
+
+  const body = $("#customersList");
+  body.innerHTML = "";
+
+  customers.forEach((item,name) => {
+    body.insertAdjacentHTML("beforeend", `
+      <tr>
+        <td>${escapeHTML(name)}</td>
+        <td>${toPersian(item.count)}</td>
+        <td dir="ltr">${money(item.total)}</td>
+      </tr>
+    `);
+  });
+
+  $("#customersEmpty").hidden = customers.size !== 0;
+}
+
+/* گزارش‌ها */
+function renderReports() {
+  $("#totalCount").textContent = toPersian(appointments.length);
+
+  $("#doneCount").textContent = toPersian(
+    appointments.filter(a => a.status === "done").length
+  );
+
+  $("#cancelledCount").textContent = toPersian(
+    appointments.filter(a => a.status === "cancelled").length
+  );
+
+  const total = appointments
+    .filter(a => a.status !== "cancelled")
+    .reduce((sum,a) => sum + (Number(a.price) || 0),0);
+
+  $("#totalRevenue").textContent = toPersian(money(total));
+}
+
+function renderAll() {
+  renderDashboard();
+  renderAppointments();
+  renderCustomers();
+  renderReports();
+}
+
+/* بازکردن فرم */
+function openModal(id = null) {
+  editingId = id;
+
+  $("#appointmentForm").reset();
+
+  $("#modalTitle").textContent = id
+    ? "ویرایش نوبت"
+    : "ثبت نوبت جدید";
+
+  $("#saveAppointmentBtn").textContent = id
+    ? "ذخیره تغییرات"
+    : "ذخیره نوبت";
+
+  if (id !== null) {
+    const a = appointments.find(x => String(x.id) === String(id));
+    if (!a) return;
+
+    $("#customer").value = a.customer || "";
+    $("#service").value = a.service || "";
+    $("#date").value = toPersian(normalizeDate(a.date));
+
+    const timeParts = String(a.time || "09:00").split(":");
+
+    $("#hourSelect").value = timeParts[0] || "09";
+    $("#minuteSelect").value = timeParts[1] || "00";
+
+    $("#price").value = a.price || "";
+    $("#status").value = a.status || "waiting";
+    $("#notes").value = a.notes || "";
+
+  } else {
+    const today = getTodayPersian();
+
+    $("#date").value = toPersian(today);
+
+    const parts = today.split("/").map(Number);
+
+    viewYear = parts[0];
+    viewMonth = parts[1];
+
+    $("#hourSelect").value = "09";
+    $("#minuteSelect").value = "00";
+    $("#status").value = "waiting";
+  }
+
+  updateTime();
+  renderCalendar();
+
+  $("#appointmentModal").classList.add("open");
+}
+
+function closeModal() {
+  $("#appointmentModal").classList.remove("open");
+  editingId = null;
+}
+
+function updateTime() {
+  $("#time").value =
+    `${$("#hourSelect").value}:${$("#minuteSelect").value}`;
+}
+
+/* توابع تقویم شمسی */
+function getPersianParts(date) {
+  const parts = new Intl.DateTimeFormat(
+    "en-US-u-ca-persian",
+    {year:"numeric",month:"numeric",day:"numeric"}
+  ).formatToParts(date);
+
+  const get = type => Number(parts.find(p => p.type === type)?.value);
+
+  return {
+    year:get("year"),
+    month:get("month"),
+    day:get("day")
+  };
+}
+
+function findGregorianDate(py,pm,pd) {
+  const start = new Date(py + 621, 2, 15);
+
+  for (let i=0; i<25; i++) {
+    const date = new Date(start);
+    date.setDate(start.getDate() + i);
+
+    const p = getPersianParts(date);
+
+    if (p.year === py && p.month === pm && p.day === pd) {
+      return date;
+    }
+  }
+
+  return new Date();
+}
+
+function daysInPersianMonth(year,month) {
+  if (month <= 6) return 31;
+  if (month <= 11) return 30;
+
+  const lastDay = findGregorianDate(year,12,29);
+  const p = getPersianParts(lastDay);
+
+  if (p.year === year && p.month === 12 && p.day === 30) return 30;
+
+  return 29;
+}
+
+function renderCalendar() {
+  $("#calendarTitle").textContent =
+    `${toPersian(viewYear)} / ${toPersian(String(viewMonth).padStart(2,"0"))}`;
+
+  const grid = $("#calendarDays");
+  grid.innerHTML = "";
+
+  ["ش","ی","د","س","چ","پ","ج"].forEach(day => {
+    grid.insertAdjacentHTML("beforeend",
+      `<span class="weekday">${day}</span>`);
+  });
+
+  const firstDay = findGregorianDate(viewYear,viewMonth,1);
+
+  // شنبه، روز اول هفته
+  const offset = (firstDay.getDay() + 1) % 7;
+
+  for (let i=0; i<offset; i++) {
+    grid.insertAdjacentHTML("beforeend","<span></span>");
+  }
+
+  const count = daysInPersianMonth(viewYear,viewMonth);
+  const selected = normalizeDate($("#date").value);
+
+  for (let day=1; day<=count; day++) {
+    const value =
+      `${viewYear}/${String(viewMonth).padStart(2,"0")}/${String(day).padStart(2,"0")}`;
+
+    const isSelected = selected === value;
+
+    grid.insertAdjacentHTML("beforeend", `
+      <button type="button"
+        data-date="${value}"
+        class="${isSelected ? "selected" : ""}">
+        ${toPersian(day)}
+      </button>
+    `);
+  }
+}
+
+/* ساخت گزینه‌های ساعت و دقیقه */
+function initTimeSelects() {
+  for (let h=0; h<24; h++) {
+    const value = String(h).padStart(2,"0");
+
+    $("#hourSelect").insertAdjacentHTML(
+      "beforeend",
+      `<option value="${value}">${value}</option>`
+    );
+  }
+
+  for (let m=0; m<60; m++) {
+    const value = String(m).padStart(2,"0");
+
+    $("#minuteSelect").insertAdjacentHTML(
+      "beforeend",
+      `<option value="${value}">${value}</option>`
+    );
+  }
+}
+
+/* نسخه پشتیبان */
+function exportBackup() {
+  const data = {
+    app:"NobatYar",
+    version:1,
+    exportedAt:new Date().toISOString(),
+    appointments:appointments
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "nobatyar-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+  showToast("نسخه پشتیبان آماده شد.");
+}
+
+/* شروع برنامه */
+appointments = loadAppointments();
+
+if (!localStorage.getItem(TRIAL_KEY)) {
+  localStorage.setItem(TRIAL_KEY,String(Date.now()));
+}
+
+$("#todayLabel").textContent =
+  new Intl.DateTimeFormat("fa-IR",{
+    weekday:"long",
+    year:"numeric",
+    month:"long",
+    day:"numeric"
+  }).format(new Date());
+
+initTimeSelects();
+updateTime();
+renderAll();
+
+/* رویدادهای منو */
+$$(".nav button").forEach(button => {
+  button.addEventListener("click",() => {
+    setPage(button.dataset.page);
+  });
+});
+
+$$("[data-goto]").forEach(button => {
+  button.addEventListener("click",() => {
+    setPage(button.dataset.goto);
+  });
+});
+
+/* رویدادهای فرم */
+$("#newAppointmentBtn").addEventListener("click",() => openModal());
+$("#appointmentsNewBtn").addEventListener("click",() => openModal());
+
+$("#closeModal").addEventListener("click",closeModal);
+$("#cancelModal").addEventListener("click",closeModal);
+
+$("#appointmentModal").addEventListener("click",event => {
+  if (event.target === $("#appointmentModal")) closeModal();
+});
+
+$("#hourSelect").addEventListener("change",updateTime);
+$("#minuteSelect").addEventListener("change",updateTime);
+
+$("#date").addEventListener("change",() => {
+  const value = normalizeDate($("#date").value);
+
+  $("#date").value = toPersian(value);
+
+  const parts = value.split("/").map(Number);
+
+  if (parts.length === 3 && parts[0] > 1000) {
+    viewYear = parts[0];
+    viewMonth = parts[1];
+    renderCalendar();
+  }
+});
+
+/* حرکت تقویم */
+$("#prevMonth").addEventListener("click",() => {
+  viewMonth--;
+
+  if (viewMonth < 1) {
+    viewMonth = 12;
+    viewYear--;
+  }
+
+  renderCalendar();
+});
+
+$("#nextMonth").addEventListener("click",() => {
+  viewMonth++;
+
+  if (viewMonth > 12) {
+    viewMonth = 1;
+    viewYear++;
+  }
+
+  renderCalendar();
+});
+
+$("#calendarDays").addEventListener("click",event => {
+  const button = event.target.closest("[data-date]");
+  if (!button) return;
+
+  $("#date").value = toPersian(button.dataset.date);
+  renderCalendar();
+});
+
+/* جست‌وجو */
+$("#appointmentSearch").addEventListener("input",renderAppointments);
+
+/* ثبت و ویرایش نوبت */
+$("#appointmentForm").addEventListener("submit",event => {
+  event.preventDefault();
+
+  const customer = $("#customer").value.trim();
+  const service = $("#service").value.trim();
+  const date = normalizeDate($("#date").value);
+  const time = $("#time").value;
+
+  if (!customer || !service ||
+      !/^\d{4}\/\d{2}\/\d{2}$/.test(date)) {
+    showToast("نام مشتری، خدمت و تاریخ معتبر را وارد کنید.");
+    return;
+  }
+
+  const item = {
+    id: editingId ?? (
+      window.crypto?.randomUUID
+        ? crypto.randomUUID()
+        : String(Date.now())
+    ),
+    customer,
+    service,
+    date,
+    time,
+    price:Number($("#price").value) || 0,
+    status:$("#status").value,
+    notes:$("#notes").value.trim()
+  };
+
+  if (editingId !== null) {
+    const index = appointments.findIndex(
+      a => String(a.id) === String(editingId)
+    );
+
+    if (index >= 0) {
+      // سایر فیلدهای داده قدیمی حفظ می‌شوند.
+      appointments[index] = {
+        ...appointments[index],
+        ...item
+      };
+    }
+
+  } else {
+    appointments.push(item);
+  }
+
+  saveAppointments();
+  closeModal();
+  renderAll();
+
+  showToast(
+    editingId !== null
+      ? "تغییرات ذخیره شد."
+      : "نوبت با موفقیت ثبت شد."
+  );
+});
+
+/* عملیات فهرست نوبت‌ها */
+$("#allAppointmentsList").addEventListener("click",event => {
+
+  const edit = event.target.closest("[data-edit]");
+  const remove = event.target.closest("[data-delete]");
+  const changeStatus = event.target.closest("[data-status]");
+
+  if (edit) {
+    openModal(edit.dataset.edit);
+    return;
+  }
+
+  if (remove) {
+    const id = remove.dataset.delete;
+
+    if (confirm("این نوبت حذف شود؟")) {
+      appointments = appointments.filter(
+        a => String(a.id) !== String(id)
+      );
+
+      saveAppointments();
+      renderAll();
+      showToast("نوبت حذف شد.");
+    }
+
+    return;
+  }
+
+  if (changeStatus) {
+    const item = appointments.find(
+      a => String(a.id) === String(changeStatus.dataset.status)
+    );
+
+    if (!item) return;
+
+    const order = [
+      "waiting",
+      "confirmed",
+      "done",
+      "cancelled"
+    ];
+
+    const index = order.indexOf(item.status);
+    item.status = order[(index + 1) % order.length];
+
+    saveAppointments();
+    renderAll();
+    showToast("وضعیت نوبت تغییر کرد.");
+  }
+});
+
+/* خروجی گرفتن */
+$("#exportBtn").addEventListener("click",exportBackup);
+$("#backupBtn").addEventListener("click",exportBackup);
+
+/* بازیابی نسخه پشتیبان */
+$("#restoreFile").addEventListener("change",async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const parsed = JSON.parse(await file.text());
+
+    const list = Array.isArray(parsed)
+      ? parsed
+      : parsed.appointments;
+
+    if (!Array.isArray(list)) {
+      throw new Error("Invalid backup");
+    }
+
+    if (!confirm(
+      "اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟"
+    )) {
+      event.target.value = "";
+      return;
+    }
+
+    appointments = list;
+
+    saveAppointments();
+    renderAll();
+
+    showToast("نسخه پشتیبان بازیابی شد.");
+
+  } catch (error) {
+    showToast("فایل پشتیبان معتبر نیست.");
+  }
+
+  event.target.value = "";
+});
+
+/* بستن پنجره با کلید Escape */
+document.addEventListener("keydown",event => {
+  if (event.key === "Escape") closeModal();
+});
+</script>
+
 </body>
 </html>
